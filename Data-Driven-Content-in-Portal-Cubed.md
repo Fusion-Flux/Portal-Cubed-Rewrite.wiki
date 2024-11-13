@@ -1,11 +1,11 @@
 Many of Portal Cubed's features are data driven, allowing for expansion through datapacks.  Such features include Signage, Construct Sets, Portal Types, Portal Gun Skins, and Portal Gun Crosshairs.  This page documents the formats for these features, and provides examples to aid in their creation.
 
 # Signage
-Signage are images that are selectable in the `Large Signage`, `Small Signage`, `Aged Large Signage`, and `Aged Small Signage` blocks.  They serve as decoration and indicators for test chambers.
+Signage are images that are selectable in the `Large Signage`, `Small Signage`, `Aged Large Signage`, and/or `Aged Small Signage` blocks.  They serve as decoration and indicators for test chambers.
 ### Format
 Signage images are controlled by files at `data/namespace/signage`, and are structured according to the following format:
-  * **`clean_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.  
-  * **`dirty_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
+  * **`clean_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
+  * **`aged_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
   * **`name`**: A JSON text component for the name of the signage.
   * **`size`**: The size of the signage, either `small` or `large`.
 
@@ -80,8 +80,6 @@ More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rew
 
 # Portal Types
 Portal Types are cosmetic skins for portals.
-
-todo - add texture layer explanations
 
 ### Format
 Portal types are controlled by files at `data/namespace/portal_type`, and are structured according to the following format:
