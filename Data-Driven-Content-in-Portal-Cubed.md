@@ -3,7 +3,7 @@ Many of Portal Cubed's features are data driven, allowing for expansion through 
 # Signage
 Signage are images that are selectable in the `Large Signage`, `Small Signage`, `Aged Large Signage`, and/or `Aged Small Signage` blocks.  They serve as decoration and indicators for test chambers.
 ### Format
-Signage images are controlled by files at `data/namespace/signage`, and are structured according to the following format:
+Signage images are controlled by files at `data/namespace/signage`.  Signage are sorted alphabetically by filename, and are structured according to the following format:
   * **`clean_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
   * **`aged_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
   * **`name`**: A JSON text component for the name of the signage.
@@ -87,7 +87,7 @@ Portal types are controlled by files at `data/namespace/portal_type`, and are st
   * **`name`**: A JSON text component for the name of the portal.
   * **`default_primary_color`**: A hex color code for the default primary color of this portal type.
   * **`default_secondary_color`**: A hex color code for the default secondary color of this portal type.
-  * **`weight`**: Optional, defaults to `0`.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list.  If two portal types have the same weight, they are sorted alphabetically by ID.
+  * **`weight`**: Optional, defaults to `0`.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list.  If two portal types have the same weight, they are sorted alphabetically by filename.
   * **`group`**: Optional.  A string identifier.  If two portal types share a group, they become part of a collapsible group in the portal gun customization GUI.  The highest weight of a grouped portal type determines where the group is sorted in the GUI.
   * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience points.
   * **`sounds`**: Optional.  Lists of sounds the portal type uses.  See the section below for more details.
