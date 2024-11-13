@@ -4,7 +4,6 @@ Many of Portal Cubed's features are data driven, allowing for expansion through 
 
 ### Format
 Signage images are controlled by files at `data/namespace/signage`, and are structured according to the following format:
-* The root tag
   * **`clean_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.  
   * **`dirty_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
   * **`name`**: A JSON text component for the name of the signage.
@@ -27,20 +26,15 @@ More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rew
 # Construct Sets
 
 ### Format
-The structures placed by the Construction Cannon are controlled by files at `data/namespace/construct_sets`.  There are two types of construct set - `single`, and `pillar`.  `single` is used when the construct cannot be rotated and is always placed the same.  `pillar` is used for constructs that can be rotated.  
+The structures placed by the Construction Cannon are controlled by files at `data/namespace/construct_sets`.  Construct sets are structured according to the following format:
 
-Construct sets are structured according to the following format:
+  * **`material`**: An item tag for materials that will be accepted as payment to place this construct.  All constructs that use this tag will be grouped together.
+  * **`type`**: The type of construct to be placed.  Possible values are `single` and `pillar`.  `single` is used for constructs that cannot be rotated, and are always placed the same.  `pillar` is used for constructs that can be rotated.
 
 When `type` is `single`:
-* The root tag
-  * **`material`**: An item tag for materials that will be accepted as payment to place this construct.  All constructs that use this tag will be grouped together.
-  * **`type`**: `single`
   * **`construct`**: The construct that is placed.  Refer to the note at the end of this section on how to get this part of the file from an ingame structure.
 
 When `type` is `pillar`:
-* The root tag
-  * **`material`**: An item tag for materials that will be accepted as payment to place this construct.  All constructs that use this tag will be grouped together.
-  * **`type`**: `pillar`
   * **`chooser`**: Determines how the construct is placed.  Possible values are `clicked_face` (acts like logs) and `player_facing` (acts like pistons).
   * **`preview`**: Determines how the construct will display in the construction cannon GUI.  Possible values are `horizontal` and `vertical`, with each using the associated construct defined below.
   * **`vertical`**: The construct that is placed in the `vertical` orientation.  Refer to the note at the end of this section on how to get this part of the file from an ingame structure.
@@ -87,15 +81,13 @@ More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rew
 ### Format
 Portal types are controlled by files at `data/namespace/portal_type`, and are structured according to the following format:
 
-* The root tag
   * **`name`**: A JSON text component for the name of the portal.
   * **`default_primary_color`**: A hex color code for the default primary color of this portal type.
   * **`default_secondary_color`**: A hex color code for the default secondary color of this portal type.
   * **`can_see_through`**: Optional, defaults to `true`.  A boolean that controls if the portal can be seen through when it is open.
-  * **`weight`**: Optional, defaults to `0`.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list.  If two portal types have the same weight, they are sorted alphabetically
+  * **`weight`**: Optional, defaults to `0`.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list.  If two portal types have the same weight, they are sorted alphabetically by ID.
   * **`group`**: Optional.  A string identifier.  If two portal types share a group, they become part of a collapsible group in the portal gun customization GUI.
   * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience.
-
   * **`sounds`**: A list of sounds that this portal type uses.  Has three categories - `shared`, `primary`, and `secondary`.  If `primary` is present, `secondary` must also be.  `shared` can be present regardless of the other two, as long as the sounds defined in each don't overlap.  For example, if `open` is defined in `shared`, `close` and `travel` should be defined in both `primary` and `secondary`.
     * **`shared`**: A list of sounds to be used by both the primary and secondary portal.
       * **`open`**: A sound event.  Used when the portal opens.
