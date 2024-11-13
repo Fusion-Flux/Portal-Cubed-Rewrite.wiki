@@ -33,12 +33,14 @@ The structures placed by the Construction Cannon are controlled by files at `dat
 
 When `type` is `single`:
   * **`construct`**: The construct that is placed.  Refer to the note at the end of this section on how to get this part of the file from an ingame structure.
+  * **`cost`**: Optional, defaults to the number of blocks in the construct.  Allows you to override the amount of materials consumed when placing the construct.  
 
 When `type` is `pillar`:
   * **`chooser`**: Determines how the construct is placed.  Possible values are `clicked_face` (acts like logs) and `player_facing` (acts like pistons).
-  * **`preview`**: Determines how the construct will display in the construction cannon GUI.  Possible values are `horizontal` and `vertical`, with each using the associated construct defined below.
+  * **`preview`**: Optional, defaults to `vertical`.  Determines how the construct will display in the construction cannon GUI.  Possible values are `horizontal` and `vertical`, with each using the associated construct defined below.
   * **`vertical`**: The construct that is placed in the `vertical` orientation.  Refer to the note at the end of this section on how to get this part of the file from an ingame structure.
   * **`horizontal`**: The construct that is placed in the `horizontal` orientation.  Refer to the note at the end of this section on how to get this part of the file from an ingame structure.
+  * **`cost`**: Required if the number of blocks in the `horizontal` and `vertical` constructs differ, otherwise optional.  Allows you to override the amount of materials consumed when placing the construct.  
 
 *Note: Exporting a construct - With your construct built ingame, run the following command: `/portalcubed create_construct x1 y1 z1 x2 y2 z2 <construct name>`.  This will create a file of the same name at `generated/minecraft/constructs` in your world's folder.  Use the contents of this file as the value for the `construct`, `vertical`, and/or `horizontal` fields.*
 ### Examples
@@ -86,7 +88,7 @@ Portal types are controlled by files at `data/namespace/portal_type`, and are st
   * **`default_secondary_color`**: A hex color code for the default secondary color of this portal type.
   * **`can_see_through`**: Optional, defaults to `true`.  A boolean that controls if the portal can be seen through when it is open.
   * **`weight`**: Optional, defaults to `0`.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list.  If two portal types have the same weight, they are sorted alphabetically by ID.
-  * **`group`**: Optional.  A string identifier.  If two portal types share a group, they become part of a collapsible group in the portal gun customization GUI.
+  * **`group`**: Optional.  A string identifier.  If two portal types share a group, they become part of a collapsible group in the portal gun customization GUI.  The highest weight of a grouped portal type determines where the group is sorted in the GUI.
   * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience.
   * **`sounds`**: A list of sounds that this portal type uses.  Has three categories - `shared`, `primary`, and `secondary`.  If `primary` is present, `secondary` must also be.  `shared` can be present regardless of the other two, as long as the sounds defined in each don't overlap.  For example, if `open` is defined in `shared`, `close` and `travel` should be defined in both `primary` and `secondary`.
     * **`shared`**: A list of sounds to be used by both the primary and secondary portal.
