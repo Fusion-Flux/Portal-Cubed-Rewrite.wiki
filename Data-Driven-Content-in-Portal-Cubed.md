@@ -1,7 +1,7 @@
 Many of Portal Cubed's features are data driven, allowing for expansion through datapacks.  Such features include Signage, Construct Sets, Portal Types, Portal Gun Skins, and Portal Gun Crosshairs.  This page documents the formats for these features, and provides examples to aid in their creation.
 
 # Signage
-
+Signage are images that are selectable in the `Large Signage`, `Small Signage`, `Aged Large Signage`, and `Aged Small Signage` blocks.  They serve as decoration and indicators for test chambers.
 ### Format
 Signage images are controlled by files at `data/namespace/signage`, and are structured according to the following format:
   * **`clean_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.  
@@ -24,7 +24,7 @@ _Note: Both `clean_texture` and `dirty_texture` are optional, but at least one m
 More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/signage
 
 # Construct Sets
-
+Constructs are structures placed by the Construction Cannon.  Construct Sets control how one or more constructs are placed by the cannon.
 ### Format
 The structures placed by the Construction Cannon are controlled by files at `data/namespace/construct_sets`.  Construct sets are structured according to the following format:
 
@@ -79,7 +79,7 @@ When `type` is `pillar`:
 More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/construct_sets
 
 # Portal Types
-
+Portal Types are cosmetic skins for portals.
 ### Format
 Portal types are controlled by files at `data/namespace/portal_type`, and are structured according to the following format:
 
