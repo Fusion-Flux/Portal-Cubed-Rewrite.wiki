@@ -92,15 +92,15 @@ Portal types are controlled by files at `data/namespace/portal_type`, and are st
   * **`weight`**: Optional, defaults to `0`.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list.  If two portal types have the same weight, they are sorted alphabetically by ID.
   * **`group`**: Optional.  A string identifier.  If two portal types share a group, they become part of a collapsible group in the portal gun customization GUI.  The highest weight of a grouped portal type determines where the group is sorted in the GUI.
   * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience points.
-  * **`sounds`**: Lists of sounds the portal type uses.  See the section below for more details.
+  * **`sounds`**: Optional.  Lists of sounds the portal type uses.  See the section below for more details.
   * **`textures`**: Lists of textures the portal type uses.  See the section below for more details.
 
 **Sounds**
 
-There are three categories for sounds - `shared`, `primary`, and `secondary`.  Sounds defined in `shared` are used for both the primary and secondary portal.  Sounds defined in `primary` and `secondary` are used for that respective portal polarity.  All three categories can be mixed, though if a sound is defined in both `shared` and a specific polarity, the polarity will take priority.  
+There are three categories for sounds - `shared`, `primary`, and `secondary`.  Sounds defined in `shared` are used for both the primary and secondary portal.  Sounds defined in `primary` and `secondary` are used for that respective portal polarity.  All three categories are optional and can be mixed, though if a sound is defined in both `shared` and a specific polarity, the polarity will take priority.  
 
-* **`sounds`**:
-  * **`shared` | `primary` | `secondary`**: 
+* **`sounds`**
+  * **`shared` | `primary` | `secondary`** 
     * **`open`**: Optional, plays no sound if excluded.  A sound event.  Plays when the portal opens.
     * **`close`**: Optional, plays no sound if excluded.  A sound event.  Plays when the portal closes.
     * **`travel`**: Optional, plays no sound if excluded.  A sound event.  Plays when something travels through the portal. 
@@ -110,25 +110,25 @@ There are three categories for sounds - `shared`, `primary`, and `secondary`.  S
 Portal types have four texture types: `open`, `closed`, `stencil`, and `tracer`.  `open` and `closed` are used depending on whether or not the portal is able to be traveled through.  `stencil` is optional, and is used in combination with `open` if the portal can be seen through.  `tracer` is used when the portal is obstructed to help track its position through walls or other opaque objects.  There are two ways to define the texture(s) used for these types - a single texture path, and a set of layers.  When using layers, you can specify whether or not to tint each layer individually
 
 When using a single texture path:
-* **`textures`**:
+* **`textures`**
   * **`open` | `closed` | `stencil` | `tracer`**: A namespaced texture path starting after the `textures` folder.  This texture is tinted by default.
 
 *Note: `stencil` can only be defined this way*
 
 When using layers:
-* **`textures`**:
-  * **`open` | `closed` | `tracer`**: 
+* **`textures`**
+  * **`open` | `closed` | `tracer`**
     * **`base`**:  A namespaced texture path starting after the `textures` folder.  This texture is tinted by default.
     * **`overlay`**:  A namespaced texture path starting after the `textures` folder.  This texture is not tinted by default.
 
 -or-
 
-* **`textures`**:
-  * **`open` | `closed` | `tracer`**: 
-    * **`base`**:  
+* **`textures`**
+  * **`open` | `closed` | `tracer`**
+    * **`base`**
       * **`texture`**: A namespaced texture path starting after the `textures` folder.
       * **`tint`**: Optional, defaults to `true`. A boolean that determines whether or not this layer is tinted.
-    * **`overlay`**:  
+    * **`overlay`**
       * **`texture`**: A namespaced texture path starting after the `textures` folder.
       * **`tint`**: Optional, defaults to `false`. A boolean that determines whether or not this layer is tinted.
 
