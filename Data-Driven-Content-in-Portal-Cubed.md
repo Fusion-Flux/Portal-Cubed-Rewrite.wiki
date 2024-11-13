@@ -80,40 +80,116 @@ More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rew
 
 # Portal Types
 Portal Types are cosmetic skins for portals.
+
+todo - add texture layer explanations
+
 ### Format
 Portal types are controlled by files at `data/namespace/portal_type`, and are structured according to the following format:
 
   * **`name`**: A JSON text component for the name of the portal.
   * **`default_primary_color`**: A hex color code for the default primary color of this portal type.
   * **`default_secondary_color`**: A hex color code for the default secondary color of this portal type.
-  * **`can_see_through`**: Optional, defaults to `true`.  A boolean that controls if the portal can be seen through when it is open.
   * **`weight`**: Optional, defaults to `0`.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list.  If two portal types have the same weight, they are sorted alphabetically by ID.
   * **`group`**: Optional.  A string identifier.  If two portal types share a group, they become part of a collapsible group in the portal gun customization GUI.  The highest weight of a grouped portal type determines where the group is sorted in the GUI.
-  * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience.
-  * **`sounds`**: A list of sounds that this portal type uses.  Has three categories - `shared`, `primary`, and `secondary`.  If `primary` is present, `secondary` must also be.  `shared` can be present regardless of the other two, as long as the sounds defined in each don't overlap.  For example, if `open` is defined in `shared`, `close` and `travel` should be defined in both `primary` and `secondary`.
-    * **`shared`**: A list of sounds to be used by both the primary and secondary portal.
-      * **`open`**: A sound event.  Used when the portal opens.
-      * **`close`**: A sound event.  Used when the portal closes.
-      * **`travel`**: A sound event.  Used when something travels through the portal.  
-    * **`primary`**: A list of sounds to be used by the primary portal only.
-      * **`open`**: A sound event.  Used when the portal opens.
-      * **`close`**: A sound event.  Used when the portal closes.
-      * **`travel`**: A sound event.  Used when something travels through the portal.  
-    * **`secondary`**: A list of sounds to be used by the secondary portal only.
-      * **`open`**: A sound event.  Used when the portal opens.
-      * **`close`**: A sound event.  Used when the portal closes.
-      * **`travel`**: A sound event.  Used when something travels through the portal.  
-      * (note: these three are placeholder for now, probably will change once we actually implement these ingame.  probably will be changed to `open`, `close`, `enter`, `exit`, and possibly others.)
-  * **`textures`**: A list of textures the portal uses.
-    * **`open`**: A namespaced texture path starting after the `textures` folder.  This texture is used when the portal is open.
-    * **`closed`**: A namespaced texture path starting after the `textures` folder.  This texture is used when the portal is closed.
-    * **`stencil`**: A namespaced texture path starting after the `textures` folder.  Only present if `can_see_through` is `true`.
-    * **`tracer`**: A namespaced texture path starting after the `textures` folder.  Shown when a portal is obstructed to help locate it.
+  * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience points.
+  * **`sounds`**: Lists of sounds the portal type uses.  See the section below for more details.
+  * **`textures`**: Lists of textures the portal type uses.  See the section below for more details.
 
+**Sounds**
+
+There are three categories for sounds - `shared`, `primary`, and `secondary`.  Sounds defined in `shared` are used for both the primary and secondary portal.  Sounds defined in `primary` and `secondary` are used for that respective portal polarity.  All three categories can be mixed, though if a sound is defined in both `shared` and a specific polarity, the polarity will take priority.  
+
+* **`sounds`**:
+  * **`shared` | `primary` | `secondary`**: 
+    * **`open`**: Optional, plays no sound if excluded.  A sound event.  Plays when the portal opens.
+    * **`close`**: Optional, plays no sound if excluded.  A sound event.  Plays when the portal closes.
+    * **`travel`**: Optional, plays no sound if excluded.  A sound event.  Plays when something travels through the portal. 
+
+**Textures**
+
+Portal types have four texture types: `open`, `closed`, `stencil`, and `tracer`.  `open` and `closed` are used depending on whether or not the portal is able to be traveled through.  `stencil` is optional, and is used in combination with `open` if the portal can be seen through.  `tracer` is used when the portal is obstructed to help track its position through walls or other opaque objects.  There are two ways to define the texture(s) used for these types - a single texture path, and a set of layers.  When using layers, you can specify whether or not to tint each layer individually
+
+When using a single texture path:
+* **`textures`**:
+  * **`open` | `closed` | `stencil` | `tracer`**: A namespaced texture path starting after the `textures` folder.  This texture is tinted by default.
+
+*Note: `stencil` can only be defined this way*
+
+When using layers:
+* **`textures`**:
+  * **`open` | `closed` | `tracer`**: 
+    * **`base`**:  A namespaced texture path starting after the `textures` folder.  This texture is tinted by default.
+    * **`overlay`**:  A namespaced texture path starting after the `textures` folder.  This texture is not tinted by default.
+
+-or-
+
+* **`textures`**:
+  * **`open` | `closed` | `tracer`**: 
+    * **`base`**:  
+      * **`texture`**: A namespaced texture path starting after the `textures` folder.
+      * **`tint`**: Optional, defaults to `true`. A boolean that determines whether or not this layer is tinted.
+    * **`overlay`**:  
+      * **`texture`**: A namespaced texture path starting after the `textures` folder.
+      * **`tint`**: Optional, defaults to `false`. A boolean that determines whether or not this layer is tinted.
 
 ### Examples
 ```
-h
+{
+  "name": {
+    "translate": "portal_type.portalcubed.round"
+  },
+  "default_primary_color": "0071E2",
+  "default_secondary_color": "DB6D04",
+  "sounds": {
+    "primary": {
+      "open": "portalcubed:portal_type.portal_2.primary_open",
+      "close": "portalcubed:portal_type.portal_2.primary_close",
+      "travel": "portalcubed:portal_type.portal_2.primary_travel"
+    },
+    "secondary": {
+      "open": "portalcubed:portal_type.portal_2.secondary_open",
+      "close": "portalcubed:portal_type.portal_2.secondary_close",
+      "travel": "portalcubed:portal_type.portal_2.secondary_travel"
+    }
+  },
+  "textures": {
+    "open": "portalcubed:portals/round/round_open",
+    "closed": "portalcubed:portals/round/round_closed",
+    "stencil": "portalcubed:portals/round/round_stencil",
+    "tracer": "portalcubed:portals/round/round_tracer"
+  }
+}
+```
+```
+{
+  "name": {
+    "translate": "block.minecraft.nether_portal"
+  },
+  "default_primary_color": "7417D2",
+  "default_secondary_color": "7417D2",
+  "weight": 8,
+  "group": dimension_portals,
+  "locked": true,
+  "sounds": {
+    "shared": {
+      "open": "minecraft:item.flintandsteel.use",
+      "close": "minecraft:block.glass.break",
+      "travel": "minecraft:block.portal.travel"
+    }
+  },
+  "textures": {
+    "open": {
+      "base": "portalcubed:portals/nether_portal/nether_portal_open",
+      "overlay": "portalcubed:portals/nether_portal/nether_portal_frame"
+    },
+    "closed": "portalcubed:portals/nether_portal/nether_portal_frame",
+    "stencil": "portalcubed:portals/nether_portal/nether_portal_stencil",
+    "tracer": {
+      "base": "portalcubed:portals/nether_portal/nether_portal_tracer",
+      "overlay": "portalcubed:portals/nether_portal/nether_portal_tracer_overlay"
+    }
+  }
+}
 ```
 More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/portal_types (note: this doesn't exist yet)
 
