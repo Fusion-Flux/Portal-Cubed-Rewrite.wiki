@@ -29,7 +29,7 @@ Constructs are structures placed by the Construction Cannon.  Construct Sets con
 The structures placed by the Construction Cannon are controlled by files at `data/namespace/construct_sets`.  Construct sets are structured according to the following format:
 
   * **`material`**: An item tag for materials that will be accepted as payment to place this construct.  All constructs that use this tag will be grouped together.
-  * **`type`**: The type of construct to be placed.  Possible values are `single` and `pillar`.  `single` is used for constructs that cannot be rotated, and are always placed the same.  `pillar` is used for constructs that can be rotated.
+  * **`type`**: The type of construct to be placed.  Possible values are `single` and `pillar`.  `single` is used for constructs that cannot be rotated, and is always placed the same.  `pillar` is used for constructs that can be rotated.
 
 When `type` is `single`:
   * **`construct`**: The construct that is placed.  Refer to the note at the end of this section on how to get this part of the file from an ingame structure.
@@ -87,15 +87,16 @@ Portal types are controlled by files at `data/namespace/portal_type`, and are st
   * **`name`**: A JSON text component for the name of the portal.
   * **`default_primary_color`**: A hex color code for the default primary color of this portal type.
   * **`default_secondary_color`**: A hex color code for the default secondary color of this portal type.
-  * **`weight`**: Optional, defaults to `0`.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list.  If two portal types have the same weight, they are sorted alphabetically by filename.
-  * **`group`**: Optional.  A string identifier.  If two portal types share a group, they become part of a collapsible group in the portal gun customization GUI.  The highest weight of a grouped portal type determines where the group is sorted in the GUI.
+  * **`weight`**: Optional.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list, and portal types without a listed weight are placed at the end of the list.  If two portal types have the same weight, they are sorted alphabetically by filename.
+  * **`group`**: Optional.  A string identifier.  If two portal types share a group, they become part of a collapsible group in the portal gun customization GUI.  For portals in a group, the lowest weight of a portal in the group determines where that group is placed in the list.
   * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience points.
   * **`sounds`**: Optional.  Lists of sounds the portal type uses.  See the section below for more details.
   * **`textures`**: Lists of textures the portal type uses.  See the section below for more details.
+  * **`stencil`**: Optional.  A namespaced texture path starting after the `textures` folder.  If present, will make the portal see-through when open, in the shape of the stencil.
 
 **Sounds**
 
-There are three categories for sounds - `shared`, `primary`, and `secondary`.  Sounds defined in `shared` are used for both the primary and secondary portal.  Sounds defined in `primary` and `secondary` are used for that respective portal polarity.  All three categories are optional and can be mixed, though if a sound is defined in both `shared` and a specific polarity, the polarity will take priority.  
+There are three categories for sounds - `shared`, `primary`, and `secondary`.  Sounds defined in `shared` are used for both the primary and secondary portal.  Sounds defined in `primary` or `secondary` are used for that respective portal polarity.  All three categories are optional and can be mixed, though if a sound is defined in both `shared` and a specific polarity, the polarity will take priority.  
 
 * **`sounds`**
   * **`shared` | `primary` | `secondary`** 
@@ -103,15 +104,15 @@ There are three categories for sounds - `shared`, `primary`, and `secondary`.  S
     * **`close`**: Optional, plays no sound if excluded.  A sound event.  Plays when the portal closes.
     * **`travel`**: Optional, plays no sound if excluded.  A sound event.  Plays when something travels through the portal. 
 
+todo - finalize these sound types.  probably going to be `open` `close` `fizzle` `enter` and `exit`, maybe `idle` as well.
+
 **Textures**
 
-Portal types have four texture types: `open`, `closed`, `stencil`, and `tracer`.  `open` and `closed` are used depending on whether or not the portal is able to be traveled through.  `stencil` is optional, and is used in combination with `open` if the portal can be seen through.  `tracer` is used when the portal is obstructed to help track its position through walls or other opaque objects.  There are two ways to define the texture(s) used for these types - a single texture path, and a set of layers.  When using layers, you can specify whether or not to tint each layer individually
+Portal types have three texture types: `open`, `closed`, and `tracer`.  `open` and `closed` are used depending on whether or not the portal is able to be traveled through.  `tracer` is used when the portal is obstructed to help track its position through walls or other opaque objects.  There are two ways to define the texture(s) used for these types - a single texture path, and a set of layers.  When using layers, you can additionally specify whether or not to tint each layer individually.
 
 When using a single texture path:
 * **`textures`**
-  * **`open` | `closed` | `stencil` | `tracer`**: A namespaced texture path starting after the `textures` folder.  This texture is tinted by default.
-
-*Note: `stencil` can only be defined this way*
+  * **`open` | `closed` | `tracer`**: A namespaced texture path starting after the `textures` folder.  This texture is tinted by default.
 
 When using layers:
 * **`textures`**
