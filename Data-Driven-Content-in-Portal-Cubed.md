@@ -131,7 +131,7 @@ When using layers:
       * **`texture`**: A namespaced texture path starting after the `textures` folder.
       * **`tint`**: Optional, defaults to `false`. A boolean that determines whether or not this layer is tinted.
 
-_Note: For the `open` state, the `base` layer is flush with the `stencil` if one is present, while the `overlay` is offset to be slightly above it.  Because of this, overlays appear in front of the stencil, but the base will z-fight with it if there's any overlap between the textures.  When using a single texture path, the entire texture is treated as a `base` and is flush with the stencil.  All layers are flush for the `closed` and `tracer` types._
+_Note: The `base` layer is flush with the `stencil` if one is present, while the `overlay` is offset to be slightly above it.  Because of this, overlays appear in front of the base and stencil, but the base will z-fight with it if there's any overlap between the textures.  When using a single texture path, the entire texture is treated as a `base` and is flush with the stencil._
 
 ### Examples
 ```
