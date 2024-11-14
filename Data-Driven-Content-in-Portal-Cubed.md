@@ -108,7 +108,7 @@ todo - finalize these sound types.  probably going to be `open` `close` `fizzle`
 
 **Textures**
 
-Portal types have three texture types: `open`, `closed`, and `tracer`.  `open` and `closed` are used depending on whether or not the portal is able to be traveled through.  `tracer` is used when the portal is obstructed to help track its position through walls or other opaque objects.  There are two ways to define the texture(s) used for these types - a single texture path, and a set of layers.  When using layers, you can additionally specify whether or not to tint each layer individually.
+Portal types have three texture types: `open`, `closed`, and `tracer`.  `open` and `closed` are used depending on whether or not the portal is able to be traveled through.  `tracer` is used when the portal is obstructed to help track its position through walls or other opaque objects.  There are two ways to define the textures used for these types - a single texture path, or a set of layers.  When using layers, you can additionally specify whether or not to tint each layer individually.
 
 When using a single texture path:
 * **`textures`**
@@ -131,6 +131,8 @@ When using layers:
       * **`texture`**: A namespaced texture path starting after the `textures` folder.
       * **`tint`**: Optional, defaults to `false`. A boolean that determines whether or not this layer is tinted.
 
+_Note: The `base` layer is flush with the `stencil` if one is present, while the `overlay` is offset to be slightly above it.  Because of this, overlays appear in front of the stencil, but the base will z-fight with it if there's any overlap between the textures.  When using a single texture path, the entire texture is treated as a `base` and is flush with the stencil._
+
 ### Examples
 ```
 {
@@ -139,6 +141,7 @@ When using layers:
   },
   "default_primary_color": "0071E2",
   "default_secondary_color": "DB6D04",
+  "weight": 0,
   "sounds": {
     "primary": {
       "open": "portalcubed:portal_type.portal_2.primary_open",
@@ -154,9 +157,9 @@ When using layers:
   "textures": {
     "open": "portalcubed:portals/round/round_open",
     "closed": "portalcubed:portals/round/round_closed",
-    "stencil": "portalcubed:portals/round/round_stencil",
     "tracer": "portalcubed:portals/round/round_tracer"
-  }
+  },
+  "stencil": "portalcubed:portals/round/round_stencil"
 }
 ```
 ```
@@ -166,7 +169,7 @@ When using layers:
   },
   "default_primary_color": "7417D2",
   "default_secondary_color": "7417D2",
-  "weight": 8,
+  "weight": 70,
   "group": dimension_portals,
   "locked": true,
   "sounds": {
@@ -182,12 +185,12 @@ When using layers:
       "overlay": "portalcubed:portals/nether_portal/nether_portal_frame"
     },
     "closed": "portalcubed:portals/nether_portal/nether_portal_frame",
-    "stencil": "portalcubed:portals/nether_portal/nether_portal_stencil",
     "tracer": {
       "base": "portalcubed:portals/nether_portal/nether_portal_tracer",
       "overlay": "portalcubed:portals/nether_portal/nether_portal_tracer_overlay"
     }
-  }
+  },
+  "stencil": "portalcubed:portals/nether_portal/nether_portal_stencil"
 }
 ```
 More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/portal_types (note: this doesn't exist yet)
