@@ -199,7 +199,62 @@ _Note: The `base` layer is flush with the `stencil` if one is present, while the
   "stencil": "portalcubed:portals/nether_portal/nether_portal_stencil"
 }
 ```
-More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/portal_types (note: this doesn't exist yet)
+More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/portal_type (note: this doesn't exist yet)
+
+# Portal Gun Crosshairs
+
+Similar to the portals, the crosshair of a portal gun can be customized.
+
+### Format
+Portal gun crosshairs are controlled by files at `data/namespace/portal_gun_crosshair`, and are structured according to the following format:
+
+* **`name`**: A JSON text component for the name of the crosshair.
+* **`remove_vanilla_crosshair`**: Optional, defaults to `false`. A boolean that controls whether or not the vanilla crosshair is hidden when holding a portal gun that uses this crosshair. 
+* **`base`**: Optional.  A namespaced texture path starting after the `textures` folder.  This texture is always present while holding a portal gun that uses this crosshair, and is not tinted.
+* **`primary`**
+  * **`empty`**: A namespaced texture path starting after the `textures` folder.  This texture is used when the primary portal is not currently placed, and is tinted to the match the color of the primary portal.
+  * **`placed`**: A namespaced texture path starting after the `textures` folder.  This texture is used when the primary portal is currently placed, and is tinted to the match the color of the primary portal.
+  * **`last_placed`**: Optional. A namespaced texture path starting after the `textures` folder.  This texture is used when the primary portal was the last portal to be placed, and is tinted to the match the color of the primary portal.
+* **`secondary`**
+  * **`empty`**: A namespaced texture path starting after the `textures` folder.  This texture is used when the secondary portal is not currently placed, and is tinted to the match the color of the secondary portal.
+  * **`placed`**: A namespaced texture path starting after the `textures` folder.  This texture is used when the secondary portal is currently placed, and is tinted to the match the color of the secondary portal.
+  * **`last_placed`**: Optional. A namespaced texture path starting after the `textures` folder.  This texture is used when the secondary portal was the last portal to be placed, and is tinted to the match the color of the secondary portal.
 
 
+### Examples
+```
+{
+  "name": {
+    "translate": "portal_gun_crosshair.portalcubed.round"
+  },
+  "remove_vanilla_crosshair": true,
+  "base": "portalcubed:gui/sprites/portal_gun_crosshair/round/round_base",
+  "primary": {
+      "empty": "portalcubed:gui/sprites/portal_gun_crosshair/round/round_left",
+      "placed": "portalcubed:gui/sprites/portal_gun_crosshair/round/round_left_placed",
+      "last_placed": "portalcubed:gui/sprites/portal_gun_crosshair/round/round_left_last_placed"
+  },
+  "secondary": {
+      "empty": "portalcubed:gui/sprites/portal_gun_crosshair/round/round_right",
+      "placed": "portalcubed:gui/sprites/portal_gun_crosshair/round/round_right_placed",
+      "last_placed": "portalcubed:gui/sprites/portal_gun_crosshair/round/round_right_last_placed"
+  }
+}
+```
+```
+{
+  "name": {
+    "translate": "portal_gun_crosshair.portalcubed.beta"
+  },
+  "primary": {
+      "empty": "portalcubed:gui/sprites/portal_gun_crosshair/beta/beta_left",
+      "placed": "portalcubed:gui/sprites/portal_gun_crosshair/beta/beta_left_placed"
+  },
+  "secondary": {
+      "empty": "portalcubed:gui/sprites/portal_gun_crosshair/beta/beta_right",
+      "placed": "portalcubed:gui/sprites/portal_gun_crosshair/beta/beta_right_placed"
+  }
+}
+```
 
+More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/portal_gun_crosshair (note: this doesn't exist yet)
