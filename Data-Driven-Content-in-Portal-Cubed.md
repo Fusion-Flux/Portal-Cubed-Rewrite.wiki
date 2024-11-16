@@ -9,7 +9,7 @@ Signage images are controlled by files at `data/namespace/signage`.  Signage are
   * **`name`**: A JSON text component for the name of the signage.
   * **`size`**: The size of the signage, either `small` or `large`.
 
-_Note: Both `clean_texture` and `dirty_texture` are optional, but at least one must be present.  It is recommended to place your signage textures in `namespace/signage`, as this will automatically make them emissive._
+_Note: Both `clean_texture` and `aged_texture` are optional, but at least one must be present.  It is recommended to place your signage textures in `namespace/signage`, as this will automatically make them emissive._
 ### Example 
 ```
 {
