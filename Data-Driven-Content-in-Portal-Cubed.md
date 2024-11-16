@@ -93,6 +93,7 @@ Portal types are controlled by files at `data/namespace/portal_type`, and are st
   * **`sounds`**: Optional.  Lists of sounds the portal type uses.  See the section below for more details.
   * **`textures`**: Lists of textures the portal type uses.  See the section below for more details.
   * **`stencil`**: Optional.  A namespaced texture path starting after the `textures` folder.  If present, will make the portal see-through when open, in the shape of the stencil.
+  * **`place_animation`**: Optional, defaults to `expand_all_center`.  Controls the animation that plays when the portal is placed.  See the section below for more details.
 
 **Sounds**
 
@@ -132,6 +133,25 @@ When using layers:
       * **`tint`**: Optional, defaults to `false`. A boolean that determines whether or not this layer is tinted.
 
 _Note: The `base` layer is flush with the `stencil` if one is present, while the `overlay` is offset to be slightly above it.  Because of this, overlays appear in front of the base and stencil, but the base will z-fight with it if there's any overlap between the textures.  When using a single texture path, the entire texture is treated as a `base` and is flush with the stencil._
+
+**Place Animation**
+
+When shooting a portal, the animation that plays when the portal is placed on a surface can be customized.  The animation, optionally with an easing function to use, can be set in the `place_animation` field of the portal type file.
+
+* **`place_animation`**: One of the listed place animations in the section below.
+
+-or-
+
+* **`place_animation`**
+  * **`type`**: One of the listed place animations in the section below.
+  * **`easing`**: An easing type.  See https://easings.net/ for examples.  Note that the `easing` must be written in snake_case, as opposed to the site's camelCase listings.
+
+The possible animation types are:
+- `pop_in` - The portal appears as soon as it is placed with no animation.
+- `expand_all_center` - The portal expands both vertically and horizontally from the center until it reaches the correct size.
+- `expand_vertical_top`, `expand_vertical_center`, `expand_vertical_bottom` - The portal expands vertically until it reaches the correct size, starting from the direction specified.
+- `expand_horizontal_left`, `expand_horizontal_center`, `expand_horizontal_right` - The portal expands horizontally until it reaches the correct size, starting from the direction specified.
+- `rotate_left`, `rotate_right` - The portal expands both vertically and horizontally from the center, while also rotating in the listed direction until it reaches the correct size and orientation.
 
 ### Examples
 ```
