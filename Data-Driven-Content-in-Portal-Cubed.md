@@ -190,7 +190,7 @@ The possible animation types are:
   "default_primary_color": "7417D2",
   "default_secondary_color": "7417D2",
   "weight": 70,
-  "group": dimension_portals,
+  "group": "dimension_portals",
   "locked": true,
   "sounds": {
     "shared": {
