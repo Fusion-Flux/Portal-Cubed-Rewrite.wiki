@@ -16,7 +16,7 @@ Portal Cubed has a handful of new commands to interact with its content and feat
 
 _Note: paint_clearing won't do anything until gels are added, but remains part of the command in preparation_
 
-### Examples:
+### Examples
 ```
 /portalcubed fizzle disintegration @e[type=!player,distance=..5]
 
@@ -45,7 +45,7 @@ _Note: paint_clearing won't do anything until gels are added, but remains part o
 
 `/portalcubed portal` allows for manipulation of portals with commands, and has 3 additional subcommands - `create`, `modify`, and `remove`.  It requires operator permission to run.
 
-### Format - Create:
+### Format - Create
 
 `/portalcubed portal create` allows you to spawn a portal through commands.  
 
@@ -76,7 +76,7 @@ The command will succeed unless one of the following is true:
 /portalcubed portal create chamber13 secondary 32 61 138 portalcubed:rectangle FF0000 disabled false 1 1 1 1
 ```
 
-### Format - Modify:
+### Format - Modify
 
 `/portalcubed portal modify` allows you to modify a property of an existing portal with commands.
 
@@ -120,7 +120,7 @@ The command will succeed unless one of the following is true:
 /portalcubed portal modify aaaAAAAaAaaa secondary validate false
 ```
 
-### Format - Remove:
+### Format - Remove
 
 `/portalcubed portal remove` allows for removal of portals with commands.
 
