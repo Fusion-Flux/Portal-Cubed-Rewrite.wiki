@@ -143,4 +143,27 @@ The command will succeed unless one of the following is true:
 /portalcubed portal remove chamber_7
 ```
 
+# Client
+
+`/portalcubed client` allows for players to configure client-side options.  It does not require any permissions to run, as it only affects the player that ran the command.
+
+### Format
+
+`/portalcubed client` currently has 3 subcommands tied to the different options - `portal_recursions`, `portal_rendering`, and `camera_smoothing_time`.  Similar to vanilla's `/gamerule` command, if you leave out the value following a subcommand, it displays a chat message with what the value is currently set to.
+
+* **`/portalcubed client portal_recursions`** allows you to set how many recursions portal pairs have when rendering.  Accepted values are any integer from 1 to 16, though higher numbers can have a significant performance impact.  The default value is 5.
+
+* **`/portalcubed client portal_rendering`** allows you to toggle portal view rendering entirely.  Accepted values are `enabled` and `disabled`.  The default value is `enabled`.
+
+* **`/portalcubed client camera_smoothing_time`** allows you to change the speed that the camera rotates when moving through portals with conflicting orientation, in milliseconds.  Accepted values are any integer from 0 to 1000.  The default value is 250. (todo, this value is a placeholder guess)
+
+### Examples
+
+```
+/portalcubed client portal_recursions 3
+
+/portalcubed client portal_rendering
+
+/portalcubed client camera_smoothing_time 250
+```
 
