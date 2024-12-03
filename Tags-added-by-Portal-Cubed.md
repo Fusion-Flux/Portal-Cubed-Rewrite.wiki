@@ -40,4 +40,12 @@ Portal Cubed uses tags of various types to allow for the customization of certai
 
 ## Fluid Tags
 
+| Tag Name | Usage | Default Values |
+| :-------- | :------- |  :------- | 
+| `does_not_clean_props` | Water-like fluids in this tag do not clean props that come into contact with them.  Used to make sure Toxic Goo doesn't clean props. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/1.20/src/main/resources/data/portalcubed/tags/fluids/does_not_clean_props.json) |
+
 ## Damage Type Tags
+
+| Tag Name | Usage | Default Values |
+| :-------- | :------- |  :------- | 
+| `bypasses_fall_damage_absorption` | Damage types in this tag that deal fall damage ignore the fall damage absorption provided by items in the `#absorb_fall_damage` item tag.  This is used to make landing on dripstone still deal damage when wearing an item that cancels out regular fall damage. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/1.20/src/main/resources/data/portalcubed/tags/damage_type/bypasses_fall_damage_absorption.json) |
