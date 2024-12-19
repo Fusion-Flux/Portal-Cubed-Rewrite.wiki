@@ -4,3 +4,5 @@ Portal Cubed uses a handful of gamerules to allow for the customization of certa
 | :-------- | :------- |  :------- |   :------- | 
 | `propSnatching` | Controls whether or not props being held by a player are able to be grabbed by other players without being dropped first. | true | Boolean |
 | `h` | h | true | Boolen |
+| `h` | h | true | Boolen |
+| `h` | h | true | Boolen |
