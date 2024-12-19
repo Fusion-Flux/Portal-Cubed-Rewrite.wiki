@@ -50,30 +50,36 @@ _Note: paint_clearing won't do anything until gels are added, but remains part o
 `/portalcubed portal create` allows you to spawn a portal through commands.  
 
 * **`/portalcubed portal create`**
-  * **`<pair_id>`** - A string between 1 and 32 characters in length.  
+  * **`<key>`** - A string between 1 and 32 characters in length.  A primary and secondary portal with the same key will link.
     * **`<polarity>`** - Either `primary` or `secondary`.
-      * **`<location>`** - Coordinates to create the portal at.
-        * **`<type>`** - Optional, defaults to `portalcubed:round`.  A namespaced [portal type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types).
-        * **`<color>`** - Optional, defaults to the default color of the portal type being used.  A hex color.
-        * **`<rendering>`** - Optional, defaults to `enabled` unless the selected portal type does not support it.  Either `enabled` or `disabled`.
-        * **`<validate>`** - Optional, defaults to `true`.  Controls if the placement of the portal is validated.  If `false`, allows the portal to be created in invalid locations.
-          * **`<surface>`** - Either `ceiling`, `floor`, or `wall`.
-            * **`<rotation>`** - A number between 0 and 360.
-          * **`<quaternion>`** - An alternative to using `<surface>` and `<rotation>`.  Allows a quaternion input for the portal rotation and orientation.
+      * **`<placement>`** - The position, rotation, and spawn method for creating the portal.  See the section below for more details.
+        * **`<type>`** - Optional namespaced [portal type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types), defaults to `portalcubed:round`.
+        * **`<color>`** - Optional hex color, defaults to the default color of the portal type being used.
+        * **`<rendering>`** - Optional boolean, defaults to `true` unless the selected portal type does not support it.
+        * **`<validation>`** - Optional boolean, defaults to `true`.  Controls if the placement of the portal is validated.  If `false`, allows the portal to be created in invalid locations.
+
+**Placement**
+
+The 3 placement types are `place_on`, `place_at`, and `shot_from`.
+* **`place_on`** takes a block position, a direction, and an optional y rotation value, OR a block position and quaternion.  Portals created with `place_on` are created on the block used in the command.  
+* **`place_at`** takes a position, a direction, and an optional y rotation value, OR a position and quaternion.  Portals created with `place_at` are created at the exact position used in the command.
+* **`shot_from`** takes a position and a direction, OR a position and a set of pitch and yaw rotations, OR a position and a quaternion.  Portals created with `shot_from` act as if a portal gun was fired from the position and rotation used in the command.
 
 The command will succeed unless one of the following is true:
-- A portal with the specified pair ID and polarity already exists.
+- A portal with the specified key and polarity already exists.
 - The `type` used does not exist.
-- The `pair_id` is longer than 32 characters.
-- The `pair_id` is "`all`" (because `/portalcubed portal remove all` exists).
+- The `key` is longer than 32 characters.
 - The `rendering` argument is set to `true` for a `type` that doesn't support rendering.
+- `shot_from` placement is used and the shot travels for more than 16 blocks.
 
 ### Examples - Create
 
 ```
-/portalcubed portal create chamber23 primary 10 43 98 portalcubed:round FFFFFF enabled true wall 90
+/portalcubed portal create chamber23 primary place_on 10 43 98 west portalcubed:round #FF00FF false true
 
-/portalcubed portal create chamber13 secondary 32 61 138 portalcubed:rectangle FF0000 disabled false 1 1 1 1
+/portalcubed portal create Chamber_12 secondary place_at 120.5 173.246 394 up 90 portalcubed:rectangle #00FFFF true false
+
+/portalcubed portal create CHAMBER6 secondary shot_from 100 64 256 45 45 portalcubed:legacy_round
 ```
 
 ### Format - Modify
@@ -81,23 +87,25 @@ The command will succeed unless one of the following is true:
 `/portalcubed portal modify` allows you to modify a property of an existing portal with commands.
 
 * **`/portalcubed portal modify`**
-  * **`<pair_id>`** - The pair ID of the portal to modify.
+  * **`<key>`** - The key of the portal to modify.
     * **`<polarity>`** - The polarity of the portal to modify.
-      * **`type`** - Subcommand to modify the portal's type.
-        * **`<type>`** - The new type for the portal to use.
       * **`color`** - Subcommand to modify the portal's color.
         * **`<color>`** - The new color for the portal to use.
+      * **`placement`** - Subcommand to modify the portal's placement method.  Used for changing position and rotation with one command.
+        * **`<place_at|place_on|shot_from>`** - The new placement method for the portal to use.  See the **Placement** section of the `create` subcommand for more details.
+      * **`position`** - Subcommand to modify the portal's location.
+        * **`<position>`** - The new position of the portal.
       * **`rendering`** - Subcommand to modify if the portal has rendering.
-        * **`<enabled | disabled>`** - The new state for if the portal renders.
-      * **`location`** - Subcommand to modify the portal's location.
-        * **`<location>`** - The new location of the portal.
+        * **`<true | false>`** - The new state for if the portal renders.
       * **`rotation`** - Subcommand to modify the portal's rotation.
-        * **`<rotation>`** - The new rotation of the portal.  Can either be a combination of `<surface>` and `<rotation>`, or `<quaternion>`, like the `create` subcommand.
-      * **`validate`** - Subcommand to modify if the portal validates its position.
+        * **`<rotation>`** - The new rotation of the portal.  Takes a direction and optional y rotation, OR a quaternion.
+      * **`type`** - Subcommand to modify the portal's type.
+        * **`<type>`** - The new type for the portal to use.
+      * **`validation`** - Subcommand to modify if the portal validates its position.
         * **`<true | false>`** - The new state for if the portal validates.
 
 The command will succeed unless one of the following is true:
-- A portal with the specified pair ID and/or polarity does not exist.
+- A portal with the specified key and/or polarity does not exist.
 - The `type` to change to does not exist.
 - The `rendering` argument is set to `true` for a `type` that doesn't support rendering.
 
@@ -107,17 +115,19 @@ The command will succeed unless one of the following is true:
 ```
 /portalcubed portal modify chamber6 primary type portalcubed:legacy_rectangle
 
-/portalcubed portal modify gateway secondary color 00FFFF
+/portalcubed portal modify gateway secondary color #00FFFF
 
-/portalcubed portal modify CHAMBER17 primary rendering disabled
+/portalcubed portal modify gateway secondary placement shot_from ~ ~ ~ 45 45
 
-/portalcubed portal modify gerald primary location 106 75 26
+/portalcubed portal modify CHAMBER17 primary rendering false
+
+/portalcubed portal modify gerald primary position 106 75 26
 
 /portalcubed portal modify chamber_2 primary rotation 1 1 1 1
 
 /portalcubed portal modify Chamber18 primary rotation up 90
 
-/portalcubed portal modify aaaAAAAaAaaa secondary validate false
+/portalcubed portal modify aaaAAAAaAaaa secondary validation false
 ```
 
 ### Format - Remove
@@ -125,12 +135,12 @@ The command will succeed unless one of the following is true:
 `/portalcubed portal remove` allows for removal of portals with commands.
 
 * **`/portalcubed portal remove`**
-  * **`<pair_id>`** - The pair ID of the portal(s) to remove.
-    * **`<polarity>`** - Optional, if excluded removes both portals of the selected pair ID.
-  * **`all`** - An alternative to specifying a specific pair ID and/or polarity.  Removes all portals from the world.
+  * **`<key>`** - The key of the portal(s) to remove.
+    * **`<polarity>`** - Optional, if excluded removes both portals of the selected key.
+  * **`all`** - An alternative to specifying a specific key and/or polarity.  Removes all loaded portals from the world.
 
 The command will succeed unless one of the following is true:
-- Portal(s) with the specified pair ID and/or polarity do not exist.
+- Portal(s) with the specified key and/or polarity do not exist.
 - No portals exist when using `remove all`.
 
 ### Examples - Remove
