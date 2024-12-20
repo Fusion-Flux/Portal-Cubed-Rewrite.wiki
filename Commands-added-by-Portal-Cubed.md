@@ -55,8 +55,8 @@ _Note: paint_clearing won't do anything until gels are added, but remains part o
       * **`<placement>`** - The position, rotation, and spawn method for creating the portal.  See the section below for more details.
         * **`<type>`** - Optional namespaced [portal type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types), defaults to `portalcubed:round`.
         * **`<color>`** - Optional hex color, defaults to the default color of the portal type being used.
-        * **`<rendering>`** - Optional boolean, defaults to `true` unless the selected portal type does not support it.
-        * **`<validation>`** - Optional boolean, defaults to `true`.  Controls if the placement of the portal is validated.  If `false`, allows the portal to be created in invalid locations.
+        * **`no_rendering`** - Optional.  If present, disables the see-through rendering of the created portal.
+        * **`no_validation`** - Optional.  If present, disables the placement validation of this portal, allowing it to be created in places that would not normally support a portal.
 
 **Placement**
 
@@ -66,7 +66,7 @@ The 3 placement types are `place_on`, `place_at`, and `shot_from`.
 * **`shot_from`** takes a position and a direction, OR a position and a set of pitch and yaw rotations, OR a position and a quaternion.  Portals created with `shot_from` act as if a portal gun was fired from the position and rotation used in the command.
 
 The command will succeed unless one of the following is true:
-- A portal with the specified key and polarity already exists.
+- A portal with the specified `key` and `polarity` already exists.
 - The `type` used does not exist.
 - The `key` is longer than 32 characters.
 - The `rendering` argument is set to `true` for a `type` that doesn't support rendering.
@@ -75,11 +75,11 @@ The command will succeed unless one of the following is true:
 ### Examples - Create
 
 ```
-/portalcubed portal create chamber23 primary place_on 10 43 98 west portalcubed:round #FF00FF false true
+/portalcubed portal create chamber23 primary place_on 10 43 98 west portalcubed:round #FF00FF no_rendering
 
-/portalcubed portal create Chamber_12 secondary place_at 120.5 173.246 394 up 90 portalcubed:rectangle #00FFFF true false
+/portalcubed portal create Chamber_12 secondary place_at 120.5 173.246 394 up 90 portalcubed:rectangle #00FFFF no_validation
 
-/portalcubed portal create CHAMBER6 secondary shot_from 100 64 256 45 45 portalcubed:legacy_round
+/portalcubed portal create CHAMBER6 secondary shot_from 100 64 256 45 45 portalcubed:legacy_round no_rendering no_validation
 ```
 
 ### Format - Modify
@@ -95,19 +95,19 @@ The command will succeed unless one of the following is true:
         * **`<place_at|place_on|shot_from>`** - The new placement method for the portal to use.  See the **Placement** section of the `create` subcommand for more details.
       * **`position`** - Subcommand to modify the portal's location.
         * **`<position>`** - The new position of the portal.
-      * **`rendering`** - Subcommand to modify if the portal has rendering.
+      * **`render`** - Subcommand to modify if the portal has rendering.
         * **`<true | false>`** - The new state for if the portal renders.
       * **`rotation`** - Subcommand to modify the portal's rotation.
         * **`<rotation>`** - The new rotation of the portal.  Takes a direction and optional y rotation, OR a quaternion.
       * **`type`** - Subcommand to modify the portal's type.
         * **`<type>`** - The new type for the portal to use.
-      * **`validation`** - Subcommand to modify if the portal validates its position.
+      * **`validate`** - Subcommand to modify if the portal validates its position.
         * **`<true | false>`** - The new state for if the portal validates.
 
 The command will succeed unless one of the following is true:
-- A portal with the specified key and/or polarity does not exist.
+- A portal with the specified `key` and/or `polarity` does not exist.
 - The `type` to change to does not exist.
-- The `rendering` argument is set to `true` for a `type` that doesn't support rendering.
+- The `render` argument is set to `true` for a `type` that doesn't support rendering.
 
 
 ### Examples - Modify
@@ -119,7 +119,7 @@ The command will succeed unless one of the following is true:
 
 /portalcubed portal modify gateway secondary placement shot_from ~ ~ ~ 45 45
 
-/portalcubed portal modify CHAMBER17 primary rendering false
+/portalcubed portal modify CHAMBER17 primary render false
 
 /portalcubed portal modify gerald primary position 106 75 26
 
@@ -127,7 +127,7 @@ The command will succeed unless one of the following is true:
 
 /portalcubed portal modify Chamber18 primary rotation up 90
 
-/portalcubed portal modify aaaAAAAaAaaa secondary validation false
+/portalcubed portal modify aaaAAAAaAaaa secondary validate false
 ```
 
 ### Format - Remove
@@ -140,7 +140,7 @@ The command will succeed unless one of the following is true:
   * **`all`** - An alternative to specifying a specific key and/or polarity.  Removes all loaded portals from the world.
 
 The command will succeed unless one of the following is true:
-- Portal(s) with the specified key and/or polarity do not exist.
+- Portal(s) with the specified `key` and/or `polarity` do not exist.
 - No portals exist when using `remove all`.
 
 ### Examples - Remove
