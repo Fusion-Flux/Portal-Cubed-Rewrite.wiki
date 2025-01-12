@@ -26,7 +26,7 @@ More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rew
 # Construct Sets
 Constructs are structures placed by the Construction Cannon.  Construct Sets control how one or more constructs are placed by the cannon.
 ### Format
-The structures placed by the Construction Cannon are controlled by files at `data/namespace/construct_sets`.  Construct sets are structured according to the following format:
+The structures placed by the Construction Cannon are controlled by files at `data/namespace/construct_set`.  Construct sets are structured according to the following format:
 
   * **`material`**: An item tag for materials that will be accepted as payment to place this construct.  All constructs that use this tag will be grouped together.
   * **`type`**: The type of construct to be placed.  Possible values are `single` and `pillar`.  `single` is used for constructs that cannot be rotated, and is always placed the same.  `pillar` is used for constructs that can be rotated.
