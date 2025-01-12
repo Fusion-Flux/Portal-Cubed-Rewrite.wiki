@@ -21,7 +21,7 @@ _Note: Both `clean_texture` and `aged_texture` are optional, but at least one mu
   "size": "large"
 }
 ```
-More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/signage
+More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/data/portalcubed/signage
 
 # Construct Sets
 Constructs are structures placed by the Construction Cannon.  Construct Sets control how one or more constructs are placed by the cannon.
@@ -76,7 +76,7 @@ When `type` is `pillar`:
   }
 }
 ```
-More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/construct_sets
+More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/data/portalcubed/construct_set
 
 # Portal Types
 Portal Types are cosmetic skins for portals.
@@ -219,7 +219,7 @@ The possible animation types are:
   "stencil": "portalcubed:portals/nether_portal/nether_portal_stencil"
 }
 ```
-More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/portal_type (note: this doesn't exist yet)
+More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/data/portalcubed/portal_type (note: this doesn't exist yet)
 
 # Portal Gun Crosshairs
 
@@ -277,4 +277,4 @@ Portal gun crosshairs are controlled by files at `data/namespace/portal_gun_cros
 }
 ```
 
-More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/1.20/src/main/resources/data/portalcubed/portal_gun_crosshair (note: this doesn't exist yet)
+More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/data/portalcubed/portal_gun_crosshair (note: this doesn't exist yet)
