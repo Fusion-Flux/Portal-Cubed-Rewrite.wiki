@@ -3,13 +3,12 @@ Many of Portal Cubed's features are data driven, allowing for expansion through 
 # Signage
 Signage are images that are selectable in the `Large Signage`, `Small Signage`, `Aged Large Signage`, and/or `Aged Small Signage` blocks.  They serve as decoration and indicators for test chambers.
 ### Format
-Signage images are controlled by files at `data/namespace/signage`.  Signage are sorted alphabetically by filename, and are structured according to the following format:
+Signage images are controlled by files at `data/namespace/portalcubed`.  There are two subfolders, `small_signage` and `large_signage`, for the respective sign sizes.  Signage are sorted alphabetically by filename, and are structured according to the following format:
   * **`clean_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
   * **`aged_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
   * **`name`**: A JSON text component for the name of the signage.
-  * **`size`**: The size of the signage, either `small` or `large`.
 
-_Note: Both `clean_texture` and `aged_texture` are optional, but at least one must be present.  It is recommended to place your signage textures in `namespace/signage`, as this will automatically make them emissive._
+_Note: Both `clean_texture` and `aged_texture` are optional, but at least one must be present.  **Signage textures must be on both the block/item atlas and GUI atlas to work properly** - if you place your signage texture at `namespace/textures/signage`, it will be added to both automatically, as well as being made emissive._
 ### Example 
 ```
 {
@@ -17,11 +16,10 @@ _Note: Both `clean_texture` and `aged_texture` are optional, but at least one mu
   "aged_texture": "portalcubed:signage/aged_large_signage_blank",
   "name": {
     "translate": "signage.portalcubed.large_signage.blank"
-  },
-  "size": "large"
+  }
 }
 ```
-More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/data/portalcubed/signage
+More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/data/portalcubed/portalcubed
 
 # Construct Sets
 Constructs are structures placed by the Construction Cannon.  Construct Sets control how one or more constructs are placed by the cannon.
