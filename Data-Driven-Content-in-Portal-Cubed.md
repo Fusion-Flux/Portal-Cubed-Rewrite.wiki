@@ -221,10 +221,10 @@ More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rew
 
 # Portal Gun Crosshairs
 
-Similar to the portals, the crosshair of a portal gun can be customized.
+While technically not *data* driven, Portal Gun Crosshairs can also be added and customized.  Rather than being controlled by the data pack, these can be created and changed with only a resource pack.
 
 ### Format
-Portal gun crosshairs are controlled by files at `data/namespace/portal_gun_crosshair`, and are structured according to the following format:
+Portal gun crosshairs are controlled by files at `assets/namespace/portal_gun_crosshair_type`, and are structured according to the following format:
 
 * **`name`**: A JSON text component for the name of the crosshair.
 * **`remove_vanilla_crosshair`**: Optional, defaults to `false`. A boolean that controls whether or not the vanilla crosshair is hidden when holding a portal gun that uses this crosshair. 
@@ -275,4 +275,4 @@ Portal gun crosshairs are controlled by files at `data/namespace/portal_gun_cros
 }
 ```
 
-More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/data/portalcubed/portal_gun_crosshair (note: this doesn't exist yet)
+More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/assets/portalcubed/portal_gun_crosshair_type
