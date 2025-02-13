@@ -56,7 +56,7 @@ Portal gun crosshairs are controlled by files at `assets/namespace/portalcubed/p
 }
 ```
 
-More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/assets/portalcubed/portalcubed/portal_gun_crosshair_types
+More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/assets/portalcubed/portalcubed/portal_gun_crosshair_type
 
 # Portal Gun Skins
 
@@ -119,4 +119,4 @@ Portal Gun Skins are controlled by files at `assets/namespace/portalcubed/portal
 }
 ```
 
-More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/assets/portalcubed/portalcubed/portal_gun_skins
+More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/assets/portalcubed/portalcubed/portal_gun_skin
