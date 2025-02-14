@@ -30,17 +30,17 @@ The structures placed by the Construction Cannon are controlled by files at `dat
   * **`type`**: The type of construct to be placed.  Possible values are `single` and `pillar`.  `single` is used for constructs that cannot be rotated, and is always placed the same.  `pillar` is used for constructs that can be rotated.
 
 When `type` is `single`:
-  * **`construct`**: The construct that is placed.  Refer to the note at the end of this section on how to get this part of the file from an ingame structure.
+  * **`construct`**: The construct that is placed.  Refer to [Commands Added By Portal Cubed](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Commands-added-by-Portal-Cubed#create-construct) on how to get this part of the file from an ingame structure.
   * **`cost`**: Optional, defaults to the number of blocks in the construct.  Allows you to override the amount of materials consumed when placing the construct.  
 
 When `type` is `pillar`:
   * **`chooser`**: Determines how the construct is placed.  Possible values are `clicked_face` (acts like logs) and `player_facing` (acts like pistons).
   * **`preview`**: Optional, defaults to `vertical`.  Determines how the construct will display in the construction cannon GUI.  Possible values are `horizontal` and `vertical`, with each using the associated construct defined below.
-  * **`vertical`**: The construct that is placed in the `vertical` orientation.  Refer to the note at the end of this section on how to get this part of the file from an ingame structure.
-  * **`horizontal`**: The construct that is placed in the `horizontal` orientation.  Refer to the note at the end of this section on how to get this part of the file from an ingame structure.
+  * **`vertical`**: The construct that is placed in the `vertical` orientation.  Refer to [Commands Added By Portal Cubed](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Commands-added-by-Portal-Cubed#create-construct) on how to get this part of the file from an ingame structure.
+  * **`horizontal`**: The construct that is placed in the `horizontal` orientation.  Refer to [Commands Added By Portal Cubed](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Commands-added-by-Portal-Cubed#create-construct) on how to get this part of the file from an ingame structure.
   * **`cost`**: Required if the number of blocks in the `horizontal` and `vertical` constructs differ, otherwise optional.  Allows you to override the amount of materials consumed when placing the construct.  
 
-*Note: Exporting a construct - With your construct built ingame, run the following command: `/portalcubed create_construct x1 y1 z1 x2 y2 z2 <construct name>`.  This will create a file of the same name at `generated/minecraft/constructs` in your world's folder.  Use the contents of this file as the value for the `construct`, `vertical`, and/or `horizontal` fields.*
+
 ### Examples
 ```
 {
@@ -77,14 +77,14 @@ When `type` is `pillar`:
 More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/data/portalcubed/construct_set
 
 # Portal Types
-Portal Types are cosmetic skins for portals.
+Portal Types are cosmetic variants for portals.
 
 ### Format
 Portal types are controlled by files at `data/namespace/portalcubed/portal_type`, and are structured according to the following format:
 
   * **`name`**: A JSON text component for the name of the portal.
-  * **`default_primary_color`**: A hex color code for the default primary color of this portal type.
-  * **`default_secondary_color`**: A hex color code for the default secondary color of this portal type.
+  * **`default_primary_color`**: A packed integer RGB value or an array of decimal RGB values for the default color of this portal type's primary portal.
+  * **`default_secondary_color`**: A packed integer RGB value or an array of decimal RGB values for the default color of this portal type's secondary portal.
   * **`weight`**: Optional.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list, and portal types without a listed weight are placed at the end of the list.  If two portal types have the same weight, they are sorted alphabetically by filename.
   * **`group`**: Optional.  A string identifier.  If two portal types share a group, they become part of a collapsible group in the portal gun customization GUI.  For portals in a group, the lowest weight of a portal in the group determines where that group is placed in the list.
   * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience points.
@@ -99,15 +99,17 @@ There are three categories for sounds - `shared`, `primary`, and `secondary`.  S
 
 * **`sounds`**
   * **`shared` | `primary` | `secondary`** 
-    * **`open`**: Optional, plays no sound if excluded.  A sound event.  Plays when the portal opens.
-    * **`close`**: Optional, plays no sound if excluded.  A sound event.  Plays when the portal closes.
-    * **`travel`**: Optional, plays no sound if excluded.  A sound event.  Plays when something travels through the portal. 
-
-todo - finalize these sound types.  probably going to be `open` `close` `fizzle` `enter` and `exit`, maybe `idle` as well.
+    * **`open`**: Optional, plays no sound if excluded.  A sound event that plays when the portal opens.
+    * **`cant_open`**: Optional, plays no sound if excluded.  A sound event that plays when a portal attempts to open but fails.
+    * **`close`**: Optional, plays no sound if excluded.  A sound event that plays when the portal is removed, for any reason.
+    * **`travel`**: Optional, plays no sound if excluded.  A sound event that plays when something travels through the portal. 
+    * **`ambient`**: Optional, plays no sound if excluded.  A looping sound event that plays from the portal while it is placed. 
 
 **Textures**
 
-Portal types have three texture types: `open`, `closed`, and `tracer`.  `open` and `closed` are used depending on whether or not the portal is able to be traveled through.  `tracer` is used when the portal is obstructed to help track its position through walls or other opaque objects.  There are two ways to define the textures used for these types - a single texture path, or a set of layers.  When using layers, you can additionally specify whether or not to tint each layer individually.
+Portal textures belong to a new atlas type, `portalcubed:portals`.  Textures placed into `assets/namespace/textures/portals` are automatically added to this atlas and can be used by portals, or you can add new atlas sources manually like with vanilla atlases.  Portal textures must be a 1:2 aspect ratio; 16x32 for vanilla resolution.
+
+Portal types have three texture types: `open`, `closed`, and `tracer`.  `open` and `closed` are used depending on whether or not the portal is able to be traveled through.  `tracer` is used when the portal is obstructed, to help track its position through walls or other opaque objects.  There are two ways to define the textures used for these types - a single texture path, or a set of layers.
 
 When using a single texture path:
 * **`textures`**
@@ -116,21 +118,12 @@ When using a single texture path:
 When using layers:
 * **`textures`**
   * **`open` | `closed` | `tracer`**
-    * **`base`**:  A namespaced texture path starting after the `textures` folder.  This texture is tinted by default.
-    * **`overlay`**:  A namespaced texture path starting after the `textures` folder.  This texture is not tinted by default.
+    * {
+    * **`texture`**:  A namespaced texture path starting after the `textures` folder.
+    * **`tint`**:  Whether or not this layer should be tinted to the portal color.
+    * }
 
--or-
-
-* **`textures`**
-  * **`open` | `closed` | `tracer`**
-    * **`base`**
-      * **`texture`**: A namespaced texture path starting after the `textures` folder.
-      * **`tint`**: Optional, defaults to `true`. A boolean that determines whether or not this layer is tinted.
-    * **`overlay`**
-      * **`texture`**: A namespaced texture path starting after the `textures` folder.
-      * **`tint`**: Optional, defaults to `false`. A boolean that determines whether or not this layer is tinted.
-
-_Note: The `base` layer is flush with the `stencil` if one is present, while the `overlay` is offset to be slightly above it.  Because of this, overlays appear in front of the base and stencil, but the base will z-fight with it if there's any overlap between the textures.  When using a single texture path, the entire texture is treated as a `base` and is flush with the stencil._
+Each layer has a `texture` and `tint` field. This is useful for portal types where you may not want the entire portal texture to be tinted to the color of the portal.  Layers appear slightly in front of the portal's `stencil`, if it has one.
 
 **Place Animation**
 
@@ -147,8 +140,8 @@ When shooting a portal, the animation that plays when the portal is placed on a 
 The possible animation types are:
 - `pop_in` - The portal appears as soon as it is placed with no animation.
 - `expand_all_center` - The portal expands both vertically and horizontally from the center until it reaches the correct size.
-- `expand_vertical_top`, `expand_vertical_center`, `expand_vertical_bottom` - The portal expands vertically until it reaches the correct size, starting from the direction specified.
-- `expand_horizontal_left`, `expand_horizontal_center`, `expand_horizontal_right` - The portal expands horizontally until it reaches the correct size, starting from the direction specified.
+- `expand_vertical_top`, `expand_vertical_center`, `expand_vertical_bottom` - The portal expands vertically until it reaches the correct size, starting from the location specified.
+- `expand_horizontal_left`, `expand_horizontal_center`, `expand_horizontal_right` - The portal expands horizontally until it reaches the correct size, starting from the location specified.
 - `rotate_left`, `rotate_right` - The portal expands both vertically and horizontally from the center, while also rotating in the listed direction until it reaches the correct size and orientation.
 
 ### Examples
@@ -157,27 +150,31 @@ The possible animation types are:
   "name": {
     "translate": "portal_type.portalcubed.round"
   },
-  "default_primary_color": "0071E2",
-  "default_secondary_color": "DB6D04",
+  "default_primary_color": 29154,
+  "default_secondary_color": 14380292,
   "weight": 0,
   "sounds": {
     "primary": {
-      "open": "portalcubed:portal_type.portal_2.primary_open",
-      "close": "portalcubed:portal_type.portal_2.primary_close",
-      "travel": "portalcubed:portal_type.portal_2.primary_travel"
+      "open": "portalcubed:portal_type.default.open.primary",
+      "cant_open": "portalcubed:portal_type.default.cant_open",
+      "close": "portalcubed:portal_type.default.close.primary",
+      "travel": "portalcubed:portal_type.default.travel",
+      "ambient": "portalcubed:portal_type.default.ambient"
     },
     "secondary": {
-      "open": "portalcubed:portal_type.portal_2.secondary_open",
-      "close": "portalcubed:portal_type.portal_2.secondary_close",
-      "travel": "portalcubed:portal_type.portal_2.secondary_travel"
+      "open": "portalcubed:portal_type.default.open.secondary",
+      "cant_open": "portalcubed:portal_type.default.cant_open",
+      "close": "portalcubed:portal_type.default.close.secondary",
+      "travel": "portalcubed:portal_type.default.travel",
+      "ambient": "portalcubed:portal_type.default.ambient"
     }
   },
   "textures": {
-    "open": "portalcubed:portals/round/round_open",
-    "closed": "portalcubed:portals/round/round_closed",
-    "tracer": "portalcubed:portals/round/round_tracer"
+    "open": "portalcubed:portals/round/round_portal_open",
+    "closed": "portalcubed:portals/round/round_portal_closed",
+    "tracer": "portalcubed:portals/round/round_portal_tracer"
   },
-  "stencil": "portalcubed:portals/round/round_stencil"
+  "stencil": "portalcubed:portals/round/round_portal_stencil"
 }
 ```
 ```
@@ -185,36 +182,49 @@ The possible animation types are:
   "name": {
     "translate": "block.minecraft.nether_portal"
   },
-  "default_primary_color": "7417D2",
-  "default_secondary_color": "7417D2",
+  "default_primary_color": 7608274,
+  "default_secondary_color": 7608274,
   "weight": 70,
   "group": "dimension_portals",
   "locked": true,
   "sounds": {
     "shared": {
       "open": "minecraft:item.flintandsteel.use",
+      "cant_open": "minecraft:entity.item.break",
       "close": "minecraft:block.glass.break",
       "travel": "minecraft:block.portal.travel"
     }
   },
   "textures": {
-    "open": {
-      "base": {
+    "open": [
+      {
         "texture": "portalcubed:portals/nether_portal/nether_portal_frame",
         "tint": false
       },
-      "overlay": {
+      {
         "texture": "portalcubed:portals/nether_portal/nether_portal_open",
         "tint": true
       }
-    },
-    "closed": "portalcubed:portals/nether_portal/nether_portal_frame",
-    "tracer": {
-      "base": "portalcubed:portals/nether_portal/nether_portal_tracer",
-      "overlay": "portalcubed:portals/nether_portal/nether_portal_tracer_overlay"
-    }
+    ],
+    "closed": [
+      {
+        "texture": "portalcubed:portals/nether_portal/nether_portal_frame",
+        "tint": false
+      }
+    ],
+    "tracer": [
+      {
+        "texture": "portalcubed:portals/nether_portal/nether_portal_tracer",
+        "tint": true
+      },
+      {
+        "texture": "portalcubed:portals/nether_portal/nether_portal_tracer_overlay",
+        "tint": false
+      }
+    ]
   },
   "stencil": "portalcubed:portals/nether_portal/nether_portal_stencil"
 }
+
 ```
 More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/data/portalcubed/portalcubed/portal_type
