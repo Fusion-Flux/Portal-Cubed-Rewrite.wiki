@@ -121,9 +121,10 @@ When using layers:
     * {
     * **`texture`**:  A namespaced texture path starting after the `textures` folder.
     * **`tint`**:  Whether or not this layer should be tinted to the portal color.
+    * **`offset`**: Optional.  An offset for this layer relative to the surface the portal is placed on.  Defaults to 0.
     * }
 
-Each layer has a `texture` and `tint` field. This is useful for portal types where you may not want the entire portal texture to be tinted to the color of the portal.  Layers appear slightly in front of the portal's `stencil`, if it has one.
+Each layer is required to have a `texture` and `tint` field, as well as optionally having an offset. This is useful for portal types where you may not want the entire portal texture to be tinted to the color of the portal, or want to have translucent textures in front of the stencil/other layers.
 
 **Place Animation**
 
@@ -203,7 +204,8 @@ The possible animation types are:
       },
       {
         "texture": "portalcubed:portals/nether_portal/nether_portal_open",
-        "tint": true
+        "tint": true,
+        "offset": 0.02
       }
     ],
     "closed": [
