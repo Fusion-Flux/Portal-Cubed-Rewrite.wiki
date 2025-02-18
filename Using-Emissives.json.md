@@ -7,7 +7,7 @@ Portal Cubed has a custom way of making block and item models have emissive text
 The main differences between `emissives.json` and vanilla's `light_emission` are:
 - `emissives.json` makes entire textures emissive, rather than specific model elements
 - Textures made emissive with `emissives.json` are automatically unshaded, and always use full brightness
-- `emissives.json` can be used to make entire folders be considered emissive in cases where a model may have dynamic textures
+- `emissives.json` can be used to make entire folders be considered emissive in cases where a model may have dynamic textures, but not all of them should be emissive
 
 ## Format and Examples
 
