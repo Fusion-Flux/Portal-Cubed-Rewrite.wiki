@@ -29,13 +29,13 @@ The possible test element settings are:
 ```
 
 # Entity on Button
-`portalcubed:entity_on_button` can be used to award an advancement to players that are nearby when a specific entity enters a specific block type.  
+`portalcubed:entity_on_button` can be used to award an advancement to players that are nearby when a specific entity activates a floor button.  
 
 ## Format
 
 - **`conditions`**:
   - **`button:`**
-    - **`blocks`** - A block predicate.
+    - **`blocks`** - A block predicate.  Because the advancement is only awarded when a button activates, only floor button types work here.
   - **`entity`** - An entity ID, list of entity IDs, or entity type tag.
 
 
