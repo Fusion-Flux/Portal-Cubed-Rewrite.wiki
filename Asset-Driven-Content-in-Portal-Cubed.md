@@ -10,7 +10,7 @@ Portal Gun Skins control the appearance and sounds of a portal gun.
 Portal Gun Skins are controlled by files at `assets/namespace/portalcubed/portal_gun_skins`, and are structured according to the following format:
 
 * **`name`**: A JSON text component for the name of the crosshair.
-* **`item model`**: A namespaced path to an item model definition, as would be used in the `minecraft:item_model` component
+* **`item_model`**: A namespaced path to an item model definition, as would be used in the `minecraft:item_model` component
 * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal gun skin is locked by default.  Portal gun skins can be assigned as a reward for earning advancements, much like recipes and experience points.
 * **`sounds`**
   * **`primary_shoot`**: Optional.  The sound event to play when this portal gun skin fires a primary portal.
@@ -30,7 +30,7 @@ Portal Gun Skins are controlled by files at `assets/namespace/portalcubed/portal
   "name": {
     "translate": "portal_gun_skin.portalcubed.portal_gun"
   },
-  "item": "portalcubed:items/portal_guns/portal_gun",
+  "item_model": "portalcubed:items/portal_guns/portal_gun",
   "sounds": {
     "primary_shoot": "portalcubed:portal_gun.default.primary_shoot",
     "secondary_shoot": "portalcubed:portal_gun.default.secondary_shoot",
@@ -50,7 +50,7 @@ Portal Gun Skins are controlled by files at `assets/namespace/portalcubed/portal
   "name": {
     "translate": "portal_gun_skin.portalcubed.black_hole_crossbow"
   },
-  "item": "portalcubed:items/portal_guns/black_hole_crossbow",
+  "item_model": "portalcubed:items/portal_guns/black_hole_crossbow",
   "sounds": {
     "primary_shoot": "minecraft:item.crossbow.shoot",
     "secondary_shoot": "minecraft:item.crossbow.shoot",
