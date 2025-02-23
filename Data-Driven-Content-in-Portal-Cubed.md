@@ -85,8 +85,6 @@ Portal types are controlled by files at `data/namespace/portalcubed/portal_type`
   * **`name`**: A JSON text component for the name of the portal.
   * **`default_primary_color`**: A packed integer RGB value or an array of decimal RGB values for the default color of this portal type's primary portal.
   * **`default_secondary_color`**: A packed integer RGB value or an array of decimal RGB values for the default color of this portal type's secondary portal.
-  * **`weight`**: Optional.  An integer weight value for manually controlling the order that portal types are listed in the portal gun customization menu.  Higher values are weighted to the bottom of the list, and portal types without a listed weight are placed at the end of the list.  If two portal types have the same weight, they are sorted alphabetically by filename.
-  * **`group`**: Optional.  A string identifier.  If two portal types share a group, they become part of a collapsible group in the portal gun customization GUI.  For portals in a group, the lowest weight of a portal in the group determines where that group is placed in the list.
   * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience points.
   * **`sounds`**: Optional.  Lists of sounds the portal type uses.  See the section below for more details.
   * **`textures`**: Lists of textures the portal type uses.  See the section below for more details.
@@ -145,6 +143,7 @@ The possible animation types are:
 - `expand_horizontal_left`, `expand_horizontal_center`, `expand_horizontal_right` - The portal expands horizontally until it reaches the correct size, starting from the location specified.
 - `rotate_left`, `rotate_right` - The portal expands both vertically and horizontally from the center, while also rotating in the listed direction until it reaches the correct size and orientation.
 
+
 ### Examples
 ```
 {
@@ -153,7 +152,6 @@ The possible animation types are:
   },
   "default_primary_color": 29154,
   "default_secondary_color": 14380292,
-  "weight": 0,
   "sounds": {
     "primary": {
       "open": "portalcubed:portal_type.default.open.primary",
@@ -185,8 +183,6 @@ The possible animation types are:
   },
   "default_primary_color": 7608274,
   "default_secondary_color": 7608274,
-  "weight": 70,
-  "group": "dimension_portals",
   "locked": true,
   "sounds": {
     "shared": {
