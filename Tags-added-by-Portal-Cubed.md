@@ -97,7 +97,8 @@ Portal Cubed uses tags of various types to allow for the customization of certai
 
 | Tag Name | Usage | Default Values |
 | :-------- | :------- |  :------- | 
-| `does_not_clean_props` | Water-like fluids in this tag do not clean props that come into contact with them.  Used to make sure Toxic Goo doesn't clean props. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/fluid/does_not_clean_props.json) |
+| `does_not_clean_props` | If a fluid is in this tag and `#minecraft:water`, it does not clean dirty props that come into contact with it.  Used to make sure Toxic Goo doesn't clean props. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/fluid/does_not_clean_props.json) |
+| `hazardous_water` | If a fluid is in this tag and `#minecraft:water`, entities that would normally pathfind to water will ignore it.  This includes cases such as entities trying to extinguish themselves if on fire and axolotls moving to bodies of water if on land. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/fluid/hazardous_water.json) |
 
 ## Banner Pattern Tags
 
