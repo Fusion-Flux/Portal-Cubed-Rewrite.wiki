@@ -128,14 +128,14 @@ Each layer is required to have a `texture` and `tint` field, as well as optional
 
 When shooting a portal, the animation that plays when the portal is placed on a surface can be customized.  The animation, optionally with an easing function to use, can be set in the `place_animation` field of the portal type file.
 
-* **`place_animation`**: One of the listed place animations in the section below.  `linear` (no easing) with a duration of 2 is used by default
+* **`place_animation`**: One of the listed place animations in the section below.  `linear` (no easing) with a duration of 3 ticks is used by default
 
 -or-
 
 * **`place_animation`**
   * **`type`**: One of the listed place animations in the section below.
   * **`easing`**: An easing type.  See https://easings.net/ for examples.  Note that the `easing` must be written in snake_case, as opposed to the site's camelCase listings.  Defaults to `linear` (no easing).
-  * **`duration`**: The duration of the open animation, in ticks.  Defaults to 2.
+  * **`duration`**: The duration of the open animation, in ticks.  Defaults to 3.
 
 The possible animation types are:
 - `pop_in` - The portal appears as soon as it is placed with no animation.
