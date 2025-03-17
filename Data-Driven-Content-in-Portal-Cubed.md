@@ -128,20 +128,21 @@ Each layer is required to have a `texture` and `tint` field, as well as optional
 
 When shooting a portal, the animation that plays when the portal is placed on a surface can be customized.  The animation, optionally with an easing function to use, can be set in the `place_animation` field of the portal type file.
 
-* **`place_animation`**: One of the listed place animations in the section below.
+* **`place_animation`**: One of the listed place animations in the section below.  No easing with a duration of 2 is used by default
 
 -or-
 
 * **`place_animation`**
   * **`type`**: One of the listed place animations in the section below.
-  * **`easing`**: An easing type.  See https://easings.net/ for examples.  Note that the `easing` must be written in snake_case, as opposed to the site's camelCase listings.
+  * **`easing`**: An easing type.  See https://easings.net/ for examples.  Note that the `easing` must be written in snake_case, as opposed to the site's camelCase listings.  Defaults to `none`.
+  * **`duration`**: The duration of the open animation, in ticks.  Defaults to 2.
 
 The possible animation types are:
 - `pop_in` - The portal appears as soon as it is placed with no animation.
 - `expand_all_center` - The portal expands both vertically and horizontally from the center until it reaches the correct size.
 - `expand_vertical_top`, `expand_vertical_center`, `expand_vertical_bottom` - The portal expands vertically until it reaches the correct size, starting from the location specified.
 - `expand_horizontal_left`, `expand_horizontal_center`, `expand_horizontal_right` - The portal expands horizontally until it reaches the correct size, starting from the location specified.
-- `rotate_left`, `rotate_right` - The portal expands both vertically and horizontally from the center, while also rotating in the listed direction until it reaches the correct size and orientation.
+
 
 
 ### Examples
