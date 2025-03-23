@@ -89,7 +89,7 @@ Portal types are controlled by files at `data/namespace/portalcubed/portal_type`
   * **`sounds`**: Optional.  Lists of sounds the portal type uses.  See the section below for more details.
   * **`textures`**: Lists of textures the portal type uses.  See the section below for more details.
   * **`stencil`**: Optional.  A namespaced texture path starting after the `textures` folder.  If present, will make the portal see-through when open, in the shape of the stencil.
-  * **`place_animation`**: Optional, defaults to `expand_all_center`.  Controls the animation that plays when the portal is placed.  See the section below for more details.
+  * **`place_animation`**: Optional, defaults to `expand_all_center` with `linear` easing over 3 ticks.  Controls the animation that plays when the portal is placed.  See the section below for more details.
 
 **Sounds**
 
@@ -128,13 +128,13 @@ Each layer is required to have a `texture` and `tint` field, as well as optional
 
 When shooting a portal, the animation that plays when the portal is placed on a surface can be customized.  The animation, optionally with an easing function to use, can be set in the `place_animation` field of the portal type file.
 
-* **`place_animation`**: One of the listed place animations in the section below.  `linear` (no easing) with a duration of 3 ticks is used by default
+* **`place_animation`**: One of the listed place animations in the section below.  `linear` easing with a duration of 3 ticks is used by default
 
 -or-
 
 * **`place_animation`**
   * **`type`**: One of the listed place animations in the section below.
-  * **`easing`**: An easing type.  See https://easings.net/ for examples.  Note that the `easing` must be written in snake_case, as opposed to the site's camelCase listings.  Defaults to `linear` (no easing).
+  * **`easing`**: An easing type.  See https://easings.net/ for supported easing types other than `linear`.  The easing type must be written in snake_case as opposed to the site's camelCase listings, and is **not** prefixed with `ease`.  Defaults to `linear`.
   * **`duration`**: The duration of the open animation, in ticks.  Defaults to 3.
 
 The possible animation types are:
@@ -151,31 +151,55 @@ The possible animation types are:
   "name": {
     "translate": "portal_type.portalcubed.round"
   },
-  "default_primary_color": 29154,
-  "default_secondary_color": 14380292,
+  "default_primary_color": 2396924,
+  "default_secondary_color": 16748062,
   "sounds": {
-    "primary": {
-      "open": "portalcubed:portal_type.default.open.primary",
+    "shared": {
       "cant_open": "portalcubed:portal_type.default.cant_open",
-      "close": "portalcubed:portal_type.default.close.primary",
       "travel": "portalcubed:portal_type.default.travel",
       "ambient": "portalcubed:portal_type.default.ambient"
     },
+    "primary": {
+      "open": "portalcubed:portal_type.default.open.primary",
+      "close": "portalcubed:portal_type.default.close.primary"
+    },
     "secondary": {
       "open": "portalcubed:portal_type.default.open.secondary",
-      "cant_open": "portalcubed:portal_type.default.cant_open",
-      "close": "portalcubed:portal_type.default.close.secondary",
-      "travel": "portalcubed:portal_type.default.travel",
-      "ambient": "portalcubed:portal_type.default.ambient"
+      "close": "portalcubed:portal_type.default.close.secondary"
     }
   },
   "textures": {
-    "open": "portalcubed:portals/round/round_portal_open",
-    "closed": "portalcubed:portals/round/round_portal_closed",
+    "open": [
+      {
+      "texture": "portalcubed:portals/round/round_portal_open",
+      "tint": true
+      },
+      {
+      "texture": "portalcubed:portals/round/round_portal_open_overlay",
+      "tint": true,
+      "offset": 0.005
+      }
+    ],
+    "closed": [
+      {
+      "texture": "portalcubed:portals/round/round_portal_closed",
+      "tint": true
+      },
+      {
+      "texture": "portalcubed:portals/round/round_portal_open",
+      "tint": true
+      },
+      {
+      "texture": "portalcubed:portals/round/round_portal_closed_overlay",
+      "tint": true,
+      "offset": 0.005
+      }
+    ],
     "tracer": "portalcubed:portals/round/round_portal_tracer"
   },
   "stencil": "portalcubed:portals/round/round_portal_stencil"
 }
+
 ```
 ```
 {
@@ -184,6 +208,7 @@ The possible animation types are:
   },
   "default_primary_color": 7608274,
   "default_secondary_color": 7608274,
+  "group": "dimension_portals",
   "locked": true,
   "sounds": {
     "shared": {
@@ -200,15 +225,25 @@ The possible animation types are:
         "tint": false
       },
       {
+        "texture": "portalcubed:portals/nether_portal/nether_portal_frame",
+        "tint": false,
+        "offset": 0.01
+      },
+      {
         "texture": "portalcubed:portals/nether_portal/nether_portal_open",
         "tint": true,
-        "offset": 0.02
+        "offset": 0.01
       }
     ],
     "closed": [
       {
-        "texture": "portalcubed:portals/nether_portal/nether_portal_frame",
+        "texture":"portalcubed:portals/nether_portal/nether_portal_frame",
         "tint": false
+      },
+      {
+        "texture": "portalcubed:portals/nether_portal/nether_portal_frame",
+        "tint": false,
+        "offset": 0.01
       }
     ],
     "tracer": [
@@ -222,8 +257,12 @@ The possible animation types are:
       }
     ]
   },
-  "stencil": "portalcubed:portals/nether_portal/nether_portal_stencil"
+  "stencil": "portalcubed:portals/nether_portal/nether_portal_stencil",
+  "place_animation": {
+    "type": "pop_in",
+    "easing": "linear",
+    "duration": 1
+  }
 }
-
 ```
 More examples can be found here: https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/tree/main/src/main/resources/data/portalcubed/portalcubed/portal_type
