@@ -9,7 +9,7 @@ Portal Gun Skins control the appearance and sounds of a portal gun.
 
 Portal Gun Skins are controlled by files at `assets/namespace/portalcubed/portal_gun_skins`, and are structured according to the following format:
 
-* **`name`**: A JSON text component for the name of the crosshair.
+* **`name`**: A JSON text component for the name of the portal gun skin.
 * **`item_model`**: A namespaced path to an item model definition, as would be used in the `minecraft:item_model` component
 * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal gun skin is locked by default.  Portal gun skins can be assigned as a reward for earning advancements, much like recipes and experience points.
 * **`sounds`**
