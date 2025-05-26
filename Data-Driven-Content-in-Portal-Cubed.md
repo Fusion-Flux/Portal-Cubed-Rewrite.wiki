@@ -6,7 +6,7 @@ Signage are images that are selectable in the `Large Signage`, `Small Signage`, 
 Signage images are controlled by files at `data/namespace/portalcubed`.  There are two subfolders, `small_signage` and `large_signage`, for the respective sign sizes.  Signage are sorted alphabetically by filename, and are structured according to the following format:
   * **`clean_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
   * **`aged_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
-  * **`name`**: A JSON text component for the name of the signage.
+  * **`name`**: A [JSON text component](https://minecraft.wiki/w/Text_component_format) for the name of the signage.
 
 _Note: Both `clean_texture` and `aged_texture` are optional, but at least one must be present.  **Signage textures must be on both the block/item atlas and GUI atlas to work properly** - if you place your signage texture at `namespace/textures/signage`, it will be added to both automatically.  If you want your signage to be emissive, see the page on [emissives.json](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Using-Emissives.json) for how to do that._
 ### Example 
@@ -82,7 +82,7 @@ Portal Types are cosmetic variants for portals.
 ### Format
 Portal types are controlled by files at `data/namespace/portalcubed/portal_type`, and are structured according to the following format:
 
-  * **`name`**: A JSON text component for the name of the portal.
+  * **`name`**: A [JSON text component](https://minecraft.wiki/w/Text_component_format) for the name of the portal.
   * **`default_primary_color`**: A packed integer RGB value or an array of decimal RGB values for the default color of this portal type's primary portal.
   * **`default_secondary_color`**: A packed integer RGB value or an array of decimal RGB values for the default color of this portal type's secondary portal.
   * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience points.
