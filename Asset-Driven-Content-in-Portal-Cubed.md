@@ -9,18 +9,18 @@ Portal Gun Skins control the appearance and sounds of a portal gun.
 
 Portal Gun Skins are controlled by files at `assets/namespace/portalcubed/portal_gun_skins`, and are structured according to the following format:
 
-* **`name`**: A JSON text component for the name of the portal gun skin.
-* **`item_model`**: A namespaced path to an item model definition, as would be used in the `minecraft:item_model` component
+* **`name`**: A [JSON text component](https://minecraft.wiki/w/Text_component_format) for the name of the portal gun skin.
+* **`item_model`**: A namespaced path to an [item model definition](https://minecraft.wiki/w/Items_model_definition), as would be used in the `minecraft:item_model` component
 * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal gun skin is locked by default.  Portal gun skins can be assigned as a reward for earning advancements, much like recipes and experience points.
 * **`sounds`**
-  * **`primary_shoot`**: Optional.  The sound event to play when this portal gun skin fires a primary portal.
-  * **`secondary_shoot`**: Optional.  The sound event to play when this portal gun skin fires a secondary portal.
-  * **`fizzle`**: Optional.  The sound event to play when this portal gun skin has its portals reset.
-  * **`release`**: Optional.  The sound event to play when this portal gun skin releases a held object.
+  * **`primary_shoot`**: Optional.  A sound event to play when this portal gun skin fires a primary portal.
+  * **`secondary_shoot`**: Optional.  A sound event to play when this portal gun skin fires a secondary portal.
+  * **`fizzle`**: Optional.  A  sound event to play when this portal gun skin has its portals reset.
+  * **`release`**: Optional.  A sound event to play when this portal gun skin releases a held object.
   * **`hold_loop`**: Optional.  A sound event that is looped while this portal gun holds an object
-  * **`cannot_grab`**: Optional.  The sound event to play when this portal gun skin attempts to grab something, but cannot.
+  * **`cannot_grab`**: Optional.  A sound event to play when this portal gun skin attempts to grab something, but cannot.
   * **`grab`**
-    * **`sound`**: Optional.  The sound event to play when this portal gun skin successfully grabs an object.
+    * **`sound`**: Optional.  A sound event to play when this portal gun skin successfully grabs an object.
     * **`length`**: The length of the grab sound, in ticks.  After this many ticks have passed since successfully grabbing, the `hold_loop` sound starts, if one is present.  Required if a grab sound is present.
 
 
@@ -68,7 +68,7 @@ The crosshair used by a held portal gun can be customized.
 ### Format
 Portal gun crosshairs are controlled by files at `assets/namespace/portalcubed/portal_gun_crosshair_type`, and are structured according to the following format:
 
-* **`name`**: A JSON text component for the name of the crosshair.
+* **`name`**: A [JSON text component](https://minecraft.wiki/w/Text_component_format) for the name of the crosshair.
 * **`remove_vanilla_crosshair`**: Optional, defaults to `false`. A boolean that controls whether or not the vanilla crosshair is hidden when holding a portal gun that uses this crosshair. 
 * **`base`**: Optional.  A namespaced texture path starting after the `textures` folder.  This texture is always present while holding a portal gun that uses this crosshair, and is not tinted.
 * **`primary`**
