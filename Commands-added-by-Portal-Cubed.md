@@ -49,14 +49,15 @@ _Note: paint_clearing won't do anything until gels are added, but remains part o
 
 `/portalcubed portal create` allows you to spawn a portal through commands.  
 
-* **`/portalcubed portal create`**
+* **`/portalcubed portal create <key> <polarity> <placement> <type> <color> no_rendering <validator>`**
+
   * **`<key>`** - A string between 1 and 32 characters in length.  A primary and secondary portal with the same key will link.
-    * **`<polarity>`** - Either `primary` or `secondary`.
-      * **`<placement>`** - The position, rotation, and spawn method for creating the portal.  See the section below for more details.
-        * **`<type>`** - Optional namespaced [portal type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types), defaults to `portalcubed:round`.
-        * **`<color>`** - Optional hex color, defaults to the default color of the portal type being used.
-        * **`no_rendering`** - Optional.  If present, disables the see-through rendering of the created portal.
-        * **`no_validation`** - Optional.  If present, disables the placement validation of this portal, allowing it to be created in places that would not normally support a portal.
+  * **`<polarity>`** - Either `primary` or `secondary`.
+  * **`<placement>`** - The position, rotation, and spawn method for creating the portal.  See the section below for more details.
+  * **`<type>`** - Optional namespaced [portal type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types), defaults to `portalcubed:round`.
+  * **`<color>`** - Optional hex or integer color.  If excluded, uses the default color of the polarity of the portal type being used.
+  * **`no_rendering`** - Optional.  If present, disables the see-through rendering of the created portal.
+  * **`<validator>`** - Optional.  If present, changes the validator used to determine if the portal is placed in a valid spot.
 
 **Placement**
 
@@ -70,39 +71,30 @@ The command will succeed unless one of the following is true:
 - The `type` used does not exist.
 - The `key` is longer than 32 characters.
 - The `rendering` argument is set to `true` for a `type` that doesn't support rendering.
-- `shot_from` placement is used and the shot travels for more than 16 blocks.
+- `shot_from` placement is used and the shot travels for more than the [`portalShotRangeLimit` gamerule](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Gamerules-added-by-Portal-Cubed) is set to.
 
 ### Examples - Create
 
 ```
 /portalcubed portal create chamber23 primary place_on 10 43 98 west portalcubed:round #FF00FF no_rendering
 
-/portalcubed portal create Chamber_12 secondary place_at 120.5 173.246 394 up 90 portalcubed:rectangle #00FFFF no_validation
+/portalcubed portal create Chamber_12 secondary place_at 120.5 173.246 394 up 90 portalcubed:rectangle #00FFFF portalcubed:standard
 
-/portalcubed portal create CHAMBER6 secondary shot_from 100 64 256 45 45 portalcubed:legacy_round no_rendering no_validation
+/portalcubed portal create CHAMBER6 secondary shot_from 100 64 256 45 45 portalcubed:legacy_round no_rendering portalcubed:none
 ```
 
 ### Format - Modify
 
 `/portalcubed portal modify` allows you to modify a property of an existing portal with commands.
 
-* **`/portalcubed portal modify`**
-  * **`<key>`** - The key of the portal to modify.
-    * **`<polarity>`** - The polarity of the portal to modify.
-      * **`color`** - Subcommand to modify the portal's color.
-        * **`<color>`** - The new color for the portal to use.
-      * **`placement`** - Subcommand to modify the portal's placement method.  Used for changing position and rotation with one command.
-        * **`<place_at|place_on|shot_from>`** - The new placement method for the portal to use.  See the **Placement** section of the `create` subcommand for more details.
-      * **`position`** - Subcommand to modify the portal's location.
-        * **`<position>`** - The new position of the portal.
-      * **`render`** - Subcommand to modify if the portal has rendering.
-        * **`<true | false>`** - The new state for if the portal renders.
-      * **`rotation`** - Subcommand to modify the portal's rotation.
-        * **`<rotation>`** - The new rotation of the portal.  Takes a direction and optional y rotation, OR a quaternion.
-      * **`type`** - Subcommand to modify the portal's type.
-        * **`<type>`** - The new type for the portal to use.
-      * **`validate`** - Subcommand to modify if the portal validates its position.
-        * **`<true | false>`** - The new state for if the portal validates.
+* **`/portalcubed portal modify <key> <polarity> ...`**
+  * **`... color <color>`** - Subcommand to modify the portal's color.  Accepts integer and hex values.
+  * **`... placement <place_at|place_on|shot_from>`** - Subcommand to modify the portal's placement method.  Used for changing position and rotation with one command.  See the **Placement** section of the `create` subcommand for more details.
+  * **`... position <position>`** - Subcommand to modify the portal's location.
+  * **`... render <true | false>`** - Subcommand to modify if the portal has rendering.
+  * **`... rotation <rotation>`** - Subcommand to modify the portal's rotation.  Takes a direction and optional y rotation, OR a quaternion.
+  * **`... type <type>`** - Subcommand to modify the portal's type.
+  * **`... validator <validator>`** - Subcommand to modify how the portal validates the surface it is placed on.
 
 The command will succeed unless one of the following is true:
 - A portal with the specified `key` and/or `polarity` does not exist.
@@ -127,17 +119,17 @@ The command will succeed unless one of the following is true:
 
 /portalcubed portal modify Chamber18 primary rotation up 90
 
-/portalcubed portal modify aaaAAAAaAaaa secondary validate false
+/portalcubed portal modify aaaAAAAaAaaa secondary validator portalcubed:none
 ```
 
 ### Format - Remove
 
 `/portalcubed portal remove` allows for removal of portals with commands.
 
-* **`/portalcubed portal remove`**
-  * **`<key>`** - The key of the portal(s) to remove.
-    * **`<polarity>`** - Optional, if excluded removes both portals of the selected key.
-  * **`all`** - An alternative to specifying a specific key and/or polarity.  Removes all loaded portals from the world.
+* **`/portalcubed portal remove ...`**
+  * **`... <key> ...`** - The key of the portal(s) to remove.
+    * **`... <polarity>`** - Optional, if excluded removes both portals of the selected key.
+  * **`... all`** - An alternative to specifying a specific key and/or polarity.  Removes all loaded portals from the world.
 
 The command will succeed unless one of the following is true:
 - Portal(s) with the specified `key` and/or `polarity` do not exist.
@@ -151,6 +143,35 @@ The command will succeed unless one of the following is true:
 /portalcubed portal remove all
 
 /portalcubed portal remove chamber_7
+```
+
+# Data Get|Merge|Modify|Remove Portalcubed:portal
+
+`/data` has been expanded to allow checking and modifying the data of portals, as an alternative to using `/portalcubed portal`.  
+
+### Format
+
+Using the data command to interact with portals works nearly the same as using it to interact with blocks, entities, etc.
+
+* **`/data ...`** 
+  * **`... get portalcubed:portal <key> <polarity> <target> <scale>`**
+  * **`... merge portalcubed:portal <key> <polarity> <nbt>`**
+  * **`... modify portalcubed:portal <key> <polarity> <target> <append|insert|merge|prepend|set> ...`**
+  * **`... remove portalcubed:portal <key> <polarity> <target>`**
+
+The `portalcubed:portal` argument for `/data` takes the following arguments to identify the portal you are trying to modify:
+* **`<key>`** - The Pair ID of the portal to target
+* **`<polarity>`** - The Polarity of the portal to target
+All other arguments of the command function identically to using `/data` on vanilla sources.  See the [Minecraft Wiki](https://minecraft.wiki/w/Commands/data) for additional information on how to use `/data`.
+
+### Examples
+
+```
+/data get portalcubed:portal Gerald primary validator
+
+/data merge portalcubed:portal Chamber10 primary {color:172697}
+
+/data modify portalcubed:portal Player427 primary origin set from entity @s Pos
 ```
 
 # Client
