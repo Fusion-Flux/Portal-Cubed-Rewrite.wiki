@@ -160,8 +160,9 @@ Using the data command to interact with portals works nearly the same as using i
   * **`... remove portalcubed:portal <key> <polarity> <target>`**
 
 The `portalcubed:portal` argument for `/data` takes the following arguments to identify the portal you are trying to modify:
-* **`<key>`** - The Pair ID of the portal to target
-* **`<polarity>`** - The Polarity of the portal to target
+* **`<key>`** - The Pair ID of the portal to target.
+* **`<polarity>`** - The Polarity of the portal to target.
+
 All other arguments of the command function identically to using `/data` on vanilla sources.  See the [Minecraft Wiki](https://minecraft.wiki/w/Commands/data) for additional information on how to use `/data`.
 
 ### Examples
