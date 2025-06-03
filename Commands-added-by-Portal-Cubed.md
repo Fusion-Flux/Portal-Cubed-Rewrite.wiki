@@ -33,7 +33,7 @@ _Note: paint_clearing won't do anything until gels are added, but remains part o
 
 `/portalcubed create_construct` has 3 additional arguments - a start location, an end location, and the name of the construct.  When the command is run, a file with the construct data is created at `generated/minecraft/constructs` in your world's folder.
 
-* **`/portalcubed create_construct x1 y1 z1 x2 y2 z2 <construct_name>`**
+* **`/portalcubed create_construct <x1> <y1> <z1> <x2> <y2> <z2> <construct_name>`**
 
 ### Example
 ```
@@ -49,13 +49,14 @@ _Note: paint_clearing won't do anything until gels are added, but remains part o
 
 `/portalcubed portal create` allows you to spawn a portal through commands.  
 
-* **`/portalcubed portal create <key> <polarity> <placement> <type> <color> no_rendering <validator>`**
-
+* **`/portalcubed portal create <key> <polarity> <placement> <type> <color_type> <color|offset> no_rendering <validator>`**
   * **`<key>`** - A string between 1 and 32 characters in length.  A primary and secondary portal with the same key will link.
   * **`<polarity>`** - Either `primary` or `secondary`.
   * **`<placement>`** - The position, rotation, and spawn method for creating the portal.  See the section below for more details.
   * **`<type>`** - Optional namespaced [portal type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types), defaults to `portalcubed:round`.
-  * **`<color>`** - Optional hex or integer color.  If excluded, uses the default color of the polarity of the portal type being used.
+  * **`<color_type>`** - Optional, the color type to use.  Types are `constant`, which takes `<color>` as a required argument, and `jeb`, which takes `<offset>` as an optional argument.
+  * **`<color>`** - A hex or integer color.  If excluded, uses the default color of the polarity of the portal type being used.
+  * **`<offset>`** - An optional value for jeb portals to offset the color shifting.
   * **`no_rendering`** - Optional.  If present, disables the see-through rendering of the created portal.
   * **`<validator>`** - Optional.  If present, changes the validator used to determine if the portal is placed in a valid spot.
 
@@ -76,9 +77,9 @@ The command will succeed unless one of the following is true:
 ### Examples - Create
 
 ```
-/portalcubed portal create chamber23 primary place_on 10 43 98 west portalcubed:round #FF00FF no_rendering
+/portalcubed portal create chamber23 primary place_on 10 43 98 west portalcubed:round constant #FF00FF no_rendering
 
-/portalcubed portal create Chamber_12 secondary place_at 120.5 173.246 394 up 90 portalcubed:rectangle #00FFFF portalcubed:standard
+/portalcubed portal create Chamber_12 secondary place_at 120.5 173.246 394 up 90 portalcubed:rectangle jeb 8 portalcubed:standard
 
 /portalcubed portal create CHAMBER6 secondary shot_from 100 64 256 45 45 portalcubed:legacy_round no_rendering portalcubed:none
 ```
@@ -88,10 +89,10 @@ The command will succeed unless one of the following is true:
 `/portalcubed portal modify` allows you to modify a property of an existing portal with commands.
 
 * **`/portalcubed portal modify <key> <polarity> ...`**
-  * **`... color <color>`** - Subcommand to modify the portal's color.  Accepts integer and hex values.
+  * **`... color <color_type> <color|offset>`** - Subcommand to modify the portal's color.  
   * **`... placement <place_at|place_on|shot_from>`** - Subcommand to modify the portal's placement method.  Used for changing position and rotation with one command.  See the **Placement** section of the `create` subcommand for more details.
   * **`... position <position>`** - Subcommand to modify the portal's location.
-  * **`... render <true | false>`** - Subcommand to modify if the portal has rendering.
+  * **`... render <true|false>`** - Subcommand to modify if the portal has rendering.
   * **`... rotation <rotation>`** - Subcommand to modify the portal's rotation.  Takes a direction and optional y rotation, OR a quaternion.
   * **`... type <type>`** - Subcommand to modify the portal's type.
   * **`... validator <validator>`** - Subcommand to modify how the portal validates the surface it is placed on.
@@ -107,7 +108,7 @@ The command will succeed unless one of the following is true:
 ```
 /portalcubed portal modify chamber6 primary type portalcubed:legacy_rectangle
 
-/portalcubed portal modify gateway secondary color #00FFFF
+/portalcubed portal modify gateway secondary color constant #00FFFF
 
 /portalcubed portal modify gateway secondary placement shot_from ~ ~ ~ 45 45
 
