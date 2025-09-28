@@ -15,30 +15,30 @@ The main differences between `emissives.json` and vanilla's `light_emission` are
 Single-texture examples:
 ```  
   ...
-  "block/pedestal_button": "block/pedestal_button_e",
-  "block/pedestal_button_active": "block/pedestal_button_e",
-  "block/pedestal_button_base_center": "block/pedestal_button_e",
-  "block/pedestal_button_base_center_active": "block/pedestal_button_e",
-  "block/pedestal_button_base_left": "block/pedestal_button_e",
-  "block/pedestal_button_base_left_active": "block/pedestal_button_e",
-  "block/pedestal_button_base_right": "block/pedestal_button_e",
-  "block/pedestal_button_base_right_active": "block/pedestal_button_e",
+  "block/pedestal_button": "block/pedestal_button_emissive",
+  "block/pedestal_button_active": "block/pedestal_button_emissive",
+  "block/pedestal_button_base_center": "block/pedestal_button_emissive",
+  "block/pedestal_button_base_center_active": "block/pedestal_button_emissive",
+  "block/pedestal_button_base_left": "block/pedestal_button_emissive",
+  "block/pedestal_button_base_left_active": "block/pedestal_button_emissive",
+  "block/pedestal_button_base_right": "block/pedestal_button_emissive",
+  "block/pedestal_button_base_right_active": "block/pedestal_button_emissive",
   ...
 ```
 Texture list examples:
 ```
   ...
   "block/elevator_wall_top": [
-    "block/elevator_wall_upper_e",
-    "block/elevator_wall_middle_top_e"
+    "block/elevator_wall_upper_emissive",
+    "block/elevator_wall_middle_top_emissive"
   ],
   "block/elevator_wall_middle": [
-    "block/elevator_wall_middle_e",
-    "block/elevator_wall_middle_top_e"
+    "block/elevator_wall_middle_emissive",
+    "block/elevator_wall_middle_top_emissive"
   ],
   "block/elevator_wall_bottom": [
-    "block/elevator_wall_lower_e",
-    "block/elevator_wall_middle_top_e"
+    "block/elevator_wall_lower_emissive",
+    "block/elevator_wall_middle_top_emissive"
   ],
   ...
 ```
