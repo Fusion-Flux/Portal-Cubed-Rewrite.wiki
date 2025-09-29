@@ -36,7 +36,7 @@ The possible test element settings are:
 - **`conditions`**:
   - **`button:`**
     - **`blocks`** - A block predicate.  Because the advancement is only awarded when a button activates, only floor button types work here.
-  - **`entity`** - An entity ID, list of entity IDs, or entity type tag.
+  - **`entity`** - An entity predicate.
 
 
 ## Example
@@ -48,6 +48,51 @@ The possible test element settings are:
         },
         "entity": {
           "type": "#portalcubed:cube_shaped_entity"
+        }
+      }
+```
+
+# Thrown Item Entered Portal / Thrown Item Exited Portal
+`portalcubed:thrown_item_entered_portal` and `portalcubed:thrown_item_exited_portal` can be used to award an advancement to players that throw an item into a portal.
+
+## Format
+
+- **`conditions`**:
+  - **`item:`** - An item predicate.
+  - **`player:`** - A player predicate.
+  - **`portal:`** - A portal predicate.
+
+
+## Example
+```
+      "trigger": "portalcubed:thrown_item_entered_portal",
+      "conditions": {
+        "item": {
+          "items": "minecraft:bread"
+        }
+      }
+```
+
+# Entered Portal / Exited Portal
+`portalcubed:entered_portal` and `portalcubed:exited_portal` can be used to award an advancement to players that travel through a portal
+
+## Format
+
+- **`conditions`**:
+  - **`player:`** - A player predicate.
+  - **`portal:`** - A portal predicate.
+
+
+## Example
+```
+      "trigger": "portalcubed:entered_portal",
+      "conditions": {
+        "player": {
+          "movement": {
+            "speed": {
+              "min": 25
+            }
+          }
         }
       }
 ```
