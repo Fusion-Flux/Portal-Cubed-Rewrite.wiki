@@ -1,7 +1,7 @@
 Many of Portal Cubed's features are data driven, allowing for expansion through datapacks.  Such features include Signage, Construct Sets, and Portal Types, with more likely to come in the future.  This page documents the formats for these features, and provides examples to aid in their creation.
 
 # Signage
-Signage are images that are selectable in the `Large Signage`, `Small Signage`, `Aged Large Signage`, and/or `Aged Small Signage` blocks.  They serve as decoration and indicators for test chambers.
+Signage are images that are selectable in the `Large Signage`, `Small Signage`, `Aged Large Signage`, and `Aged Small Signage` blocks.  They serve as decoration and indicators for test chambers.
 ### Format
 Signage images are controlled by files at `data/namespace/portalcubed`.  There are two subfolders, `small_signage` and `large_signage`, for the respective sign sizes.  Signage are sorted alphabetically by filename, and are structured according to the following format:
   * **`clean_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
@@ -105,7 +105,7 @@ There are three categories for sounds - `shared`, `primary`, and `secondary`.  S
 
 **Textures**
 
-Portal textures belong to a new atlas type, `portalcubed:portals`.  Textures placed into `assets/namespace/textures/portals` are automatically added to this atlas and can be used by portals, or you can add new atlas sources manually like with vanilla atlases.  Portal textures must be a 1:2 aspect ratio; 16x32 for vanilla resolution.
+Portal textures belong to a new atlas type, `portalcubed:portals`.  Textures placed into `assets/namespace/textures/portals` are automatically added to this atlas and can be used by portals, or you can add new atlas sources manually like with vanilla atlases.  Portal textures should be a 1:2 aspect ratio; 16x32 for vanilla resolution.
 
 Portal types have three texture types: `open`, `closed`, and `tracer`.  `open` and `closed` are used depending on whether or not the portal is able to be traveled through.  `tracer` is used when the portal is obstructed, to help track its position through walls or other opaque objects.  There are two ways to define the textures used for these types - a single texture path, or a set of layers.
 
