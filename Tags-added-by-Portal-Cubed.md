@@ -67,6 +67,8 @@ Portal Cubed uses tags of various types to allow for the customization of certai
 | `dirty_metal_plating_materials` | Contains all Dirty Metal Plating blocks that can be used as Construction Cannon material.  Used in recipes that allow any block of the set. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/item/dirty_metal_plating_materials.json) |
 | `gray_chamber_exterior_materials` | Contains all Gray Chamber Exterior blocks that can be used as Construction Cannon material.  Used in recipes that allow any block of the set. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/item/gray_chamber_exterior_materials.json) |
 | `yellow_chamber_exterior_materials` | Contains all Yellow Chamber Exterior blocks that can be used as Construction Cannon material.  Used in recipes that allow any block of the set. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/item/yellow_chamber_exterior_materials.json) |
+| `chamber_doors` | A collection tag containing all chamber doors. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/item/chamber_doors.json) |
+
 
 ## Entity Type Tags
 
