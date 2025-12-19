@@ -63,7 +63,7 @@ Portal components are optional additional data for portals.  There are currently
 * **`no_tracer`**: If present, the portal does not show a tracer when obscured by solid objects.  Has no fields.  
 * **`validator`**: Controls which surface validator the portal uses.  Has the following fields:
   * **`type`**: Which validator to use.  Currently, either `portalcubed:standard` or `portalcubed:none`.
-  * **`rotation`**: I have no idea what this does so until jay gets back to me on that it remains a placeholder.  Hello there!
+  * **`rotation`**: The starting rotation of the portal to check when validating.  Required if the `portalcubed:standard` type is used.
 
 **Placement**
 
