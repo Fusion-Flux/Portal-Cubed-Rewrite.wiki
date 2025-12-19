@@ -14,7 +14,7 @@ Portal Cubed has a handful of new commands to interact with its content and feat
 
 * **`/portalcubed fizzle paint_clearing <targets>`** removes any gel coating the selected entities.  For entities that become temporarily coated upon contact with gel blobs, such as players, it ends the effect early.  For entities that become permanently coated upon contact with gel blobs, such as cubes, it reverts them to an unpainted state.  The command will succeed as long as at least one selected entity has gel that can be cleared.
 
-_Note: paint_clearing won't do anything until gels are added, but remains part of the command in preparation_
+_Note: `portal_clearing` and `paint_clearing` won't do anything as of Alpha 2.  The Portal Association system is not implemented, and neither are gels._
 
 ### Examples
 ```
@@ -49,16 +49,21 @@ _Note: paint_clearing won't do anything until gels are added, but remains part o
 
 `/portalcubed portal create` allows you to spawn a portal through commands.  
 
-* **`/portalcubed portal create <key> <polarity> <placement> <type> <color_type> <color|offset> no_rendering <validator>`**
+* **`/portalcubed portal create <key> <polarity> <type> <placement>`**
   * **`<key>`** - A string between 1 and 32 characters in length.  A primary and secondary portal with the same key will link.
   * **`<polarity>`** - Either `primary` or `secondary`.
-  * **`<placement>`** - The position, rotation, and spawn method for creating the portal.  See the section below for more details.
-  * **`<type>`** - Optional namespaced [portal type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types), defaults to `portalcubed:round`.
-  * **`<color_type>`** - Optional, the color type to use.  Types are `constant`, which takes `<color>` as a required argument, and `jeb`, which takes `<offset>` as an optional argument.
-  * **`<color>`** - A hex or integer color.  If excluded, uses the default color of the polarity of the portal type being used.
-  * **`<offset>`** - An optional value for jeb portals to offset the color shifting.
-  * **`no_rendering`** - Optional.  If present, disables the see-through rendering of the created portal.
-  * **`<validator>`** - Optional.  If present, changes the validator used to determine if the portal is placed in a valid spot.
+  * **`<type>`** - A namespaced [portal type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types).  Additional properties of portals, such as color, are specified using an item component-like format.  See the `Portal Components` section below for more details.
+  * **`<placement>`** - The position, rotation, and spawn method for creating the portal.  See the `Placement` section below for more details.
+
+**Portal Components**
+
+Portal components are optional additional data for portals.  There are currently 4 types:
+* **`color`**: This is being reworked again, so if this doesn't get updated when that happens yell at me (carter)
+* **`no_rendering`**: If present, the portal cannot be seen through.  Has no fields.  Does nothing on portal types that don't use see-through rendering by default.
+* **`no_tracer`**: If present, the portal does not show a tracer when obscured by solid objects.  Has no fields.  
+* **`validator`**: Controls which surface validator the portal uses.  Has the following fields:
+  * **`type`**: Which validator to use.  Currently, either `portalcubed:standard` or `portalcubed:none`.
+  * **`rotation`**: I have no idea what this does so until jay gets back to me on that it remains a placeholder.  Hello there!
 
 **Placement**
 
@@ -71,17 +76,16 @@ The command will succeed unless one of the following is true:
 - A portal with the specified `key` and `polarity` already exists.
 - The `type` used does not exist.
 - The `key` is longer than 32 characters.
-- The `rendering` argument is set to `true` for a `type` that doesn't support rendering.
 - `shot_from` placement is used and the shot travels for more than the [`portalShotRangeLimit` gamerule](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Gamerules-added-by-Portal-Cubed) is set to.
 
 ### Examples - Create
 
 ```
-/portalcubed portal create chamber23 primary place_on 10 43 98 west portalcubed:round constant #FF00FF no_rendering
+/portalcubed portal create chamber23 primary portalcubed:round[color="#FF00FF",no_rendering={}] place_on 10 43 98 west
 
-/portalcubed portal create Chamber_12 secondary place_at 120.5 173.246 394 up 90 portalcubed:rectangle jeb 8 portalcubed:standard
+/portalcubed portal create Chamber_12 secondary portalcubed:rectangle[color={type:"jeb",color_offset:8},validator={type:"standard",rotation:0}] place_at 120.5 173.246 394 up 90
 
-/portalcubed portal create CHAMBER6 secondary shot_from 100 64 256 45 45 portalcubed:legacy_round no_rendering portalcubed:none
+/portalcubed portal create CHAMBER6 secondary portalcubed:legacy_round[no_rendering={},no_tracer={}] shot_from 100 64 256 45 45 
 ```
 
 ### Format - Modify
@@ -93,6 +97,7 @@ The command will succeed unless one of the following is true:
   * **`... placement <place_at|place_on|shot_from>`** - Subcommand to modify the portal's placement method.  Used for changing position and rotation with one command.  See the **Placement** section of the `create` subcommand for more details.
   * **`... position <position>`** - Subcommand to modify the portal's location.
   * **`... render <true|false>`** - Subcommand to modify if the portal has rendering.
+  * **`... tracer <true|false>`** - Subcommand to modify if the portal shows a tracer.
   * **`... rotation <rotation>`** - Subcommand to modify the portal's rotation.  Takes a direction and optional y rotation, OR a quaternion.
   * **`... type <type>`** - Subcommand to modify the portal's type.
   * **`... validator <validator>`** - Subcommand to modify how the portal validates the surface it is placed on.
@@ -113,6 +118,8 @@ The command will succeed unless one of the following is true:
 /portalcubed portal modify gateway secondary placement shot_from ~ ~ ~ 45 45
 
 /portalcubed portal modify CHAMBER17 primary render false
+
+/portalcubed portal modify Alpha2Tomorrow primary tracer false
 
 /portalcubed portal modify gerald primary position 106 75 26
 
