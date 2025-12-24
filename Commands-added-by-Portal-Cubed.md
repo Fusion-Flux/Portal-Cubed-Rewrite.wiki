@@ -50,7 +50,7 @@ _Note: `portal_clearing` and `paint_clearing` won't do anything as of Alpha 2.  
 `/portalcubed portal create` allows you to spawn a portal through commands.  
 
 * **`/portalcubed portal create <key> <polarity> <type> <placement>`**
-  * **`<key>`** - A string between 1 and 32 characters in length.  A primary and secondary portal with the same key will link.
+  * **`<key>`** - A string up to 64 characters in length.  A primary and secondary portal with the same key will link.
   * **`<polarity>`** - Either `primary` or `secondary`.
   * **`<type>`** - A namespaced [portal type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types).  Additional properties of portals, such as color, are specified using an item component-like format.  See the `Portal Components` section below for more details.
   * **`<placement>`** - The position, rotation, and spawn method for creating the portal.  See the `Placement` section below for more details.
@@ -75,7 +75,7 @@ The 3 placement types are `place_on`, `place_at`, and `shot_from`.
 The command will succeed unless one of the following is true:
 - A portal with the specified `key` and `polarity` already exists.
 - The `type` used does not exist.
-- The `key` is longer than 32 characters.
+- The `key` is longer than 64 characters.
 - `shot_from` placement is used and the shot travels for more than the [`portalShotRangeLimit` gamerule](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Gamerules-added-by-Portal-Cubed) is set to.
 
 ### Examples - Create
