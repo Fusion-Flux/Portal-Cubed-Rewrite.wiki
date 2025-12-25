@@ -6,7 +6,7 @@ Portal Cubed uses a handful of gamerules to allow for the customization of certa
 | `toxicGooSourceConversion` | When flowing toxic goo is surrounded on two sides by toxic goo sources it converts into a source. | true | Boolean |
 | `toxicGooDamage` | Damage (per second) toxic goo deals to entities touching it. | 10 | Integer |
 | `portalPositionSnapping` | Controls the position alignment of portals to blocks, in fractions of a full block (1/n).  Must be between 1 and 32. | 32 | Integer |
-| `portalRotationSnapping` | Controls the rotation alignment of portals placed on floors and ceilings, in degrees.  Setting to 90 aligns portals with blocks, and setting to 0 disables rotation snapping entirely. | 0 | Integer |
+| `portalRotationSnapping` | Controls the rotation alignment of portals placed on floors and ceilings, in degrees.  Must be between 0 and 90, where 0 allows free rotation and 90 aligns portals with blocks. | 0 | Integer |
 | `allowRotatedWallPortals` | Controls whether or not wall portals are allowed to be placed sideways in valid horizontal 1x2 positions.  If a surface has room for both a vertical and horizontal portal, vertical will take priority. | false | Boolean |
 | `portalShotRangeLimit` | The range limit of portal shots, in blocks.  Must be between 1 and 512. | 512 | Integer |
 | `portalsVanishOnDeath` | Whether player-placed portals vanish when that player dies. | true | Boolean |
