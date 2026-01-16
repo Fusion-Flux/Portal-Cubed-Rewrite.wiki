@@ -96,6 +96,7 @@ Portal Cubed uses tags of various types to allow for the customization of certai
 | `immune_to_disintegration` | Entities in this tag cannot be disintegrated. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/entity_type/immune_to_disintegration.json) |
 | `immune_to_toxic_goo` | Entities in this tag do not take damage when in contact with toxic goo. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/entity_type/immune_to_toxic_goo.json) |
 | `portal_blacklist` | Entities in this tag cannot travel through portals. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/entity_type/portal_blacklist.json) |
+| `blocks_portal_shots` | Entities in this tag block portal shots that would otherwise pass through them. | [View Tag](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/blob/main/src/main/resources/data/portalcubed/tags/entity_type/blocks_portal_shots.json) |
 
 ## Fluid Tags
 
