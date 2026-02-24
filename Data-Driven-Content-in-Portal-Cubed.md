@@ -8,7 +8,7 @@ Signage images are controlled by files at `data/namespace/portalcubed`.  There a
   * **`aged_texture`**: Optional.  A namespaced texture path starting after the `textures` folder.
   * **`name`**: A [JSON text component](https://minecraft.wiki/w/Text_component_format) for the name of the signage.
 
-_Note: Both `clean_texture` and `aged_texture` are optional, but at least one must be present.  **Signage textures must be on both the block/item atlas and GUI atlas to work properly** - if you place your signage texture at `namespace/textures/signage`, it will be added to both automatically.  If you want your signage to be emissive, see the page on [emissives.json](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Using-Emissives.json) for how to do that._
+_Note: Both `clean_texture` and `aged_texture` are optional, but at least one must be present.  **Signage textures must be on both the block atlas and GUI atlas to work properly** - if you place your signage texture at `namespace/textures/signage`, it will be added to both automatically._
 ### Example 
 ```
 {
