@@ -15,6 +15,3 @@ If you've taken interest in adding content using Portal Cubed's systems, or inte
 * **[Asset Driven Content in Portal Cubed](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Asset-Driven-Content-in-Portal-Cubed)**: A few of Portal Cubed's cosmetic systems are entirely resource pack-based.  This includes Portal Gun Skins and Portal Gun Crosshairs.
 * **[Data Driven Content in Portal Cubed](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed)**: Some of Portal Cubed's features can be expanded using data packs.  This includes some cosmetic things like Portal Types and Signage Images, as well as more tangible features such as Constructs.
 * **[Tags added by Portal Cubed](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Tags-added-by-Portal-Cubed)**: Portal Cubed's tag-based systems allow for very easy mod integration and compatibility for many features.
-* **[Using Emissives.json](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Using-Emissives.json)**: Portal Cubed has a custom Emissives system that works slightly differently from Vanilla's, offering some minor advantages in certain situations.
-
-
