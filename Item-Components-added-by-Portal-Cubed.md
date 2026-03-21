@@ -32,3 +32,57 @@ The Portal Gun Settings component has the following fields:
 
 /give @p portalcubed:portal_gun[portalcubed:portal_gun_settings={portals:{primary:{type:"portalcubed:bad_apple",color:{type:"jeb"},render:1b,validate:1b,tracer:0b},secondary:{type:"portalcubed:bad_apple",color:{type:"jeb",color_offset:8},render:1b,validate:1b,tracer:0b}},skin:"portalcubed:default",crosshair:{type:"portalcubed:round",enable_last_placed:1b},active:"primary"}]
 ```
+
+# Construction Cannon Settings
+
+`portalcubed:cannon_settings` is used to control the settings of a Construction Cannon.  **It is important to note that the component currently only works on the Construction Cannon (`portalcubed:construction_cannon`), and will not function if added to another item.**
+
+### Format
+The Construction Cannon Settings component has the following fields:
+- `material`: Optional, the selected [material](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#construct-sets).
+- `construct`: Optional, the selected [construct](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#construct-sets).
+- `preview`: Boolean for whether or not the placement preview is shown.
+- `preview_opacity`: Float for the opacity of the placement preview, if enabled.  Values should be between 0 and 1.
+- `replace_mode`: Boolean for whether or not the Construction Cannon is set to Replace Mode.
+
+### Examples
+```
+/give @p portalcubed:construction_cannon[portalcubed:cannon_settings={replace_mode:1b,preview_opacity:1,preview:1b,material:"portalcubed:portal_1_white_panel_materials",construct:"portalcubed:panels/portal_1_white/portal_1_white_panel"}]
+
+/give @p portalcubed:construction_cannon[portalcubed:cannon_settings={replace_mode:0b,preview_opacity:0.25,preview:1b,material:"portalcubed:white_panel_materials",construct:"portalcubed:panels/white/white_2x1_panel"}]
+```
+
+# Fall Sound
+
+`portalcubed:fall_sound` can be used to create feet armor equipment that play a sound when landing after a fall from a specific height.  This is used by the Long Fall Boots and Advanced Knee Replacements to play a sound when bracing a fall.
+
+### Format
+
+The Fall Sound component has the following fields:
+- `distance`: An positive non-zero integer for how far you need to fall for the sound to play, in blocks.
+- `sound`: A sound event to play when falling the required distance.
+
+### Examples
+
+```
+/give @p portalcubed:long_fall_boots[portalcubed:fall_sound={distance:10,sound:"entity.cow.ambient"}]
+
+/give @p portalcubed:advanced_knee_replacements[portalcubed:fall_sound={distance:5,sound:"portalcubed:floor_button.portal_1.release"}]
+
+/give @p minecraft:netherite_boots[portalcubed:fall_sound={distance:1,sound:"minecraft:ambient.cave"}]
+```
+
+# Radio Track
+
+`portalcubed:radio_track` can be used to change what sound a Radio plays.  The sound will loop upon completion.  **It is important to note that the component currently only works on Radios (`portalcubed:radio`), and will not function if added to another item, even if that item is a different prop with an ambient sound.**
+
+### Format
+
+The Radio Track component takes a single sound event.  If the chosen sound effect has multiple randomized sounds, the sound is randomized once upon placement and the selected variant is looped repeatedly, rather than rerolling each loop.
+
+### Examples
+```
+/give @p portalcubed:radio[portalcubed:radio_track="minecraft:ambient.cave"]
+
+/give @p portalcubed:radio[portalcubed:radio_track="minecraft:music_disc.creator_music_box"]
+```
