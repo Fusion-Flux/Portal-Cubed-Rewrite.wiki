@@ -72,6 +72,24 @@ The Fall Sound component has the following fields:
 /give @p minecraft:netherite_boots[portalcubed:fall_sound={distance:1,sound:"minecraft:ambient.cave"}]
 ```
 
+# Prop Variant
+
+`portalcubed:prop_variant` can be used to change what variant of a prop an item placed.  **It is important to note that the component currently only works on Prop items, and will not function if added to another item.**
+
+### Format
+
+The Prop Variant component takes a single integer for what prop variant to use.
+
+### Examples
+
+```
+/give @p portalcubed:storage_cube[portalcubed:prop_variant=2]
+
+/give @p portalcubed:mug[portalcubed:prop_variant=6]
+
+/give @p portalcubed:radio[portalcubed:prop_variant=4]
+```
+
 # Radio Track
 
 `portalcubed:radio_track` can be used to change what sound a Radio plays.  The sound will loop upon completion.  **It is important to note that the component currently only works on Radios (`portalcubed:radio`), and will not function if added to another item, even if that item is a different prop with an ambient sound.**
@@ -86,3 +104,53 @@ The Radio Track component takes a single sound event.  If the chosen sound effec
 
 /give @p portalcubed:radio[portalcubed:radio_track="minecraft:music_disc.creator_music_box"]
 ```
+
+# Selected Large Signage
+
+`portalcubed:selected_large_signage` can be used to give a Large Signage item with a preselected image.  **It is important to note that the component currently only works on types of Large Signage (`portalcubed:large_signage` and `portalcubed:aged_large_signage`), and will not function if added to another item.**
+
+### Format
+
+The Selected Large Signage component takes a single quoted namespaced string for what signage image is selected.
+
+### Examples
+```
+/give @p portalcubed:large_signage[portalcubed:selected_large_signage="portalcubed:cake"]
+
+/give @p portalcubed:large_signage[portalcubed:selected_large_signage="portalcubed:cube_on_button"]
+```
+
+# Selected Small Signage
+
+`portalcubed:selected_small_signage` can be used to give a Small Signage item with preselected images.  **It is important to note that the component currently only works on types of Small Signage (`portalcubed:small_signage` and `portalcubed:aged_small_signage`), and will not function if added to another item.  Additionally, the block will still only place with one active quadrant, meaning you have to manually enable the others OR include a blockstate component.**
+
+### Format
+
+The Selected Small Signage component has the following fields:
+- `top_left`: An optional quoted namespaced string for what signage image should be displayed in the top left quadrant.
+- `top_right`: An optional quoted namespaced string for what signage image should be displayed in the top right quadrant.
+- `bottom_left`: An optional quoted namespaced string for what signage image should be displayed in the bottom left quadrant.
+- `bottom_right`: An optional quoted namespaced string for what signage image should be displayed in the bottom right quadrant.
+
+### Examples
+```
+/give @p portalcubed:small_signage[portalcubed:selected_small_signage={top_left:"portalcubed:dot_1",top_right:"portalcubed:dot_2",bottom_left:"portalcubed:dot_3",bottom_right:"portalcubed:dot_4"}]
+
+/give @p portalcubed:small_signage[portalcubed:selected_small_signage={top_left:"portalcubed:creeper}]
+
+/give @p portalcubed:small_signage[portalcubed:selected_small_signage={bottom_left:"portalcubed:direction_arrow_up",top_right:"portalcubed:direction_arrow_down"}]
+```
+
+# Lemonade Armed
+
+`portalcubed:lemonade_armed` can be used to give a lemonade in its "armed" state.  **It is important to note that the component currently only works on Lemonades (`portalcubed:lemonade`), and will not function if added to another item.**
+
+### Format
+
+The Lemonade Armed component has no additional fields.
+
+### Example
+```
+/give @p portalcubed:lemonade[portalcubed:lemonade_armed={}]
+```
+
