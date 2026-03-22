@@ -8,6 +8,7 @@ If you've taken an interest in mapmaking using Portal Cubed, the following pages
 * **[Commands added by Portal Cubed](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Commands-added-by-Portal-Cubed)**: Portal Cubed includes many commands that can be used to interact with our features from command blocks and data packs.  
 * **[Gamerules added by Portal Cubed](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Gamerules-added-by-Portal-Cubed)**: A lot of Portal Cubed's gamerules are made with mapmaking in mind.  This page describes what each one does in a bit more detail than the in-game explanations.
 * **[Tags added by Portal Cubed](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Tags-added-by-Portal-Cubed)**: Many of Portal Cubed's features are controlled with Minecraft's Tag system.  Including a data pack built into your map can allow you to change these tags and have more control over features such as which blocks support portal placement.
+* **[Item Components added by Portal Cubed](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Item-Components-added-by-Portal-Cubed)**: Many of Portal Cubed's item behaviors are controlled with new Item Components.  This page covers what types exist, what their limitations are, and how to use them.
 
 ### If you're a developer:
 If you've taken interest in adding content using Portal Cubed's systems, or integrating your mod's content with our systems, the following pages may be of interest to you:
