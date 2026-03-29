@@ -70,7 +70,7 @@ Portal components are optional additional data for portals.  There are currently
 The 3 placement types are `place_on`, `place_at`, and `shot_from`.
 * **`place_on`** takes a block position, a direction, and an optional y rotation value, OR a block position and quaternion.  Portals created with `place_on` are created on the block used in the command.  
 * **`place_at`** takes a position, a direction, and an optional y rotation value, OR a position and quaternion.  Portals created with `place_at` are created at the exact position used in the command.
-* **`shot_from`** takes a position and a direction, OR a position and a set of pitch and yaw rotations, OR a position and a quaternion.  Portals created with `shot_from` act as if a portal gun was fired from the position and rotation used in the command.
+* **`shot_from`** take can take a position and direction, a position and set of pitch/yaw rotations, a position and quaternion, or an entity to shoot from.  Portals created with `shot_from` act as if a portal gun was fired from the position and rotation used in the command.  If an entity is used as the origin of the shot, the `eyes` position of the entity is used instead of `feet`.
 
 The command will succeed unless one of the following is true:
 - A portal with the specified `key` and `polarity` already exists.
