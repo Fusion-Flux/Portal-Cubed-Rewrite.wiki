@@ -5,7 +5,7 @@ Portal Cubed uses a handful of gamerules to allow for the customization of certa
 | `propSnatching` | Controls whether or not props being held by a player are able to be grabbed by other players without being dropped first. | true | Boolean |
 | `toxicGooSourceConversion` | When flowing toxic goo is surrounded on two sides by toxic goo sources it converts into a source. | true | Boolean |
 | `toxicGooDamage` | Damage (per second) toxic goo deals to entities touching it. | 10 | Integer |
-| `portalPositionSnapping` | Controls the position alignment of portals to blocks, in fractions of a full block (1/n).  Must be between 1 and 32. | 32 | Integer |
+| `portalPositionSnapping` | Controls the position alignment of portals to blocks, in fractions of a full block (1/n).  Must be between 0 and 32. Setting to 0 disables position snapping entirely. | 32 | Integer |
 | `portalRotationSnapping` | Controls the rotation alignment of portals placed on floors and ceilings, in degrees.  Must be between 0 and 90, where 0 allows free rotation and 90 aligns portals with blocks. | 0 | Integer |
 | `allowRotatedWallPortals` | Allows portals on walls to be placed sideways when there is not enough space to place it upright. | false | Boolean |
 | `portalShotRangeLimit` | The range limit of portal shots, in blocks.  Must be between 1 and 512. | 512 | Integer |
