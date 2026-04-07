@@ -11,6 +11,7 @@ Portal Gun Skins are controlled by files at `assets/namespace/portalcubed/portal
 
 * **`name`**: A [JSON text component](https://minecraft.wiki/w/Text_component_format) for the name of the portal gun skin.
 * **`item_model`**: A namespaced path to an [item model definition](https://minecraft.wiki/w/Items_model_definition), as would be used in the `minecraft:item_model` component
+* **`inactive_color`**: Optional.  A color to use for the polarity tint source when the portal gun has not fired any portals.
 * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal gun skin is locked by default.  Portal gun skins can be assigned as a reward for earning advancements, much like recipes and experience points.
 * **`sounds`**
   * **`primary_shoot`**: Optional.  A sound event to play when this portal gun skin fires a primary portal.
@@ -30,7 +31,8 @@ Portal Gun Skins are controlled by files at `assets/namespace/portalcubed/portal
   "name": {
     "translate": "portal_gun_skin.portalcubed.portal_gun"
   },
-  "item_model": "portalcubed:items/portal_guns/portal_gun",
+  "item_model": "portalcubed:portal_guns/portal_gun",,
+  "inactive_color": -13553359
   "sounds": {
     "primary_shoot": "portalcubed:portal_gun.default.primary_shoot",
     "secondary_shoot": "portalcubed:portal_gun.default.secondary_shoot",
