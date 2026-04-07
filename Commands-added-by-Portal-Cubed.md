@@ -189,20 +189,16 @@ All other arguments of the command function identically to using `/data` on vani
 
 ### Format
 
-`/portalcubed client` currently has 3 subcommands tied to the different options - `portal_recursions`, `portal_rendering`, and `camera_smoothing_time`.  Similar to vanilla's `/gamerule` command, if you leave out the value following a subcommand, it displays a chat message with what the value is currently set to.
+`/portalcubed client` currently has 2 subcommands tied to the different options - `portal_rendering_levels` and `camera_smoothing_time`.  Similar to vanilla's `/gamerule` command, if you leave out the value following a subcommand, it displays a chat message with what the value is currently set to.
 
-* **`/portalcubed client portal_recursions`** allows you to set how many recursions portal pairs have when rendering.  Accepted values are any integer from 1 to 16, though higher numbers can have a significant performance impact.  The default value is 3.
-
-* **`/portalcubed client portal_rendering`** allows you to toggle portal view rendering entirely.  Accepted values are `enabled` and `disabled`.  The default value is `enabled`.
+* **`/portalcubed client portal_rendering_levels`** allows you to set how many view recursions portal pairs have when rendering, including the initial view.  Accepted values are any integer from 0 to 8, though **higher numbers will have a significant performance impact, and may make your game unplayable**.  Setting portal rendering levels to 0 disables seeing through portals entirely.  The default value is 3.
 
 * **`/portalcubed client camera_smoothing_time`** allows you to change the speed that the camera rotates when moving through portals with conflicting orientation, in milliseconds.  Accepted values are any integer from 0 to 1000.  The default value is 250. (todo, this value is a placeholder guess)
 
 ### Examples
 
 ```
-/portalcubed client portal_recursions 3
-
-/portalcubed client portal_rendering
+/portalcubed client portal_rendering_levels 2
 
 /portalcubed client camera_smoothing_time 250
 ```
