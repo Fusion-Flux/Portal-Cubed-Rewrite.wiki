@@ -191,7 +191,7 @@ All other arguments of the command function identically to using `/data` on vani
 
 `/portalcubed client` currently has 3 subcommands tied to the different options - `portal_recursions`, `portal_rendering`, and `camera_smoothing_time`.  Similar to vanilla's `/gamerule` command, if you leave out the value following a subcommand, it displays a chat message with what the value is currently set to.
 
-* **`/portalcubed client portal_recursions`** allows you to set how many recursions portal pairs have when rendering.  Accepted values are any integer from 1 to 16, though higher numbers can have a significant performance impact.  The default value is 5.
+* **`/portalcubed client portal_recursions`** allows you to set how many recursions portal pairs have when rendering.  Accepted values are any integer from 1 to 16, though higher numbers can have a significant performance impact.  The default value is 3.
 
 * **`/portalcubed client portal_rendering`** allows you to toggle portal view rendering entirely.  Accepted values are `enabled` and `disabled`.  The default value is `enabled`.
 
