@@ -10,7 +10,7 @@ The Portal Gun Settings component has the following fields:
 - `skin`: A quoted namespaced string of which [Portal Gun Skin](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Asset-Driven-Content-in-Portal-Cubed#portal-gun-skins) to use.
 - `crosshair`: An object with the following fields:
   - `type`: A quoted namespaced string of which [Crosshair Type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Asset-Driven-Content-in-Portal-Cubed#portal-gun-crosshairs) to use.
-  - `enable_last_placed`: A boolean for whether or not the crosshair should show an icon for the portal that was most recently shot.  Not all crosshairs support this, and enabling it on a crosshair without this functionality does nothing.
+  - `enable_last_placed`: A boolean for whether or not the crosshair should show an icon for the portal that was most recently placed.  Not all crosshairs support this, but enabling it on a crosshair without this functionality does nothing.
 - `portals`: An object with the following fields:
   - `primary` / `secondary`: Optional objects that control the settings for each portal.  At least one must be present, with the following fields:
     - `type`: A quoted namespaced string for which [Portal Type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types) to use.
@@ -22,7 +22,7 @@ The Portal Gun Settings component has the following fields:
     - `tracer`: A Boolean for whether or not the portal should have a Tracer.
     - `render`: A Boolean for whether or not the portal should be see-through.  If the selected portal type does not support being see-through, nothing will happen if this is enabled.
     - `validate`: A Boolean for whether or not the portal should validate its placement.
-- `active`: Sets the portal that the gun shot most recently.  Must be either `primary` or `secondary`.
+- `last_shot`: Optional.  If present, sets the polarity that the portal gun most recently fired.  Must be either `primary` or `secondary`.
 
 ### Examples
 ```
