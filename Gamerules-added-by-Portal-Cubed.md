@@ -14,4 +14,3 @@ Portal Cubed uses a handful of gamerules to allow for the customization of certa
 | `portalsBumpThroughWalls` | Controls whether or not portal bumping can be used to bypass thin walls, such as glass panes. Intended for use in custom maps. | true | Boolean |
 | `allowShootingPortalsThroughPortals` | Allows Portal shots to pass through existing Portal pairs. | false | Boolean |
 | `manualPortalClearing` | Controls whether or not players can clear the portals of held portal guns using a keybind. Intended for use in custom maps. | true | Boolean |
-| `portalValidation` | Controls whether or not there are placement checks when shooting portals. Intended mainly as a debug option and is likely to cause unexpected behavior - please do not report issues about portals placed without validation. | true | Boolean |
