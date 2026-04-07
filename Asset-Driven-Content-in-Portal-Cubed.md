@@ -31,8 +31,8 @@ Portal Gun Skins are controlled by files at `assets/namespace/portalcubed/portal
   "name": {
     "translate": "portal_gun_skin.portalcubed.portal_gun"
   },
-  "item_model": "portalcubed:portal_guns/portal_gun",,
-  "inactive_color": -13553359
+  "item_model": "portalcubed:portal_guns/portal_gun",
+  "inactive_color": -13553359,
   "sounds": {
     "primary_shoot": "portalcubed:portal_gun.default.primary_shoot",
     "secondary_shoot": "portalcubed:portal_gun.default.secondary_shoot",
