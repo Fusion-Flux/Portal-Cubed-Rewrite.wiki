@@ -185,21 +185,21 @@ All other arguments of the command function identically to using `/data` on vani
 
 # Client
 
-`/portalcubed client` allows for players to configure client-side options.  It does not require any permissions to run, as it only affects the player that ran the command.
+`/portalcubed_client` allows for players to configure client-side options.  It does not require any permissions to run, as it only affects the player that ran the command.
 
 ### Format
 
-`/portalcubed client` currently has 2 subcommands tied to the different options - `portal_rendering_levels` and `camera_smoothing_time`.  Similar to vanilla's `/gamerule` command, if you leave out the value following a subcommand, it displays a chat message with what the value is currently set to.
+`/portalcubed_client` currently has 2 subcommands tied to the different options - `portal_rendering_levels` and `camera_smoothing_time`.  Similar to vanilla's `/gamerule` command, if you leave out the value following a subcommand, it displays a chat message with what the value is currently set to.
 
-* **`/portalcubed client portal_rendering_levels`** allows you to set how many view recursions portal pairs have when rendering, including the initial view.  Accepted values are any integer from 0 to 8, though **higher numbers will have a significant performance impact, and may make your game unplayable**.  Setting portal rendering levels to 0 disables seeing through portals entirely.  The default value is 3.
+* **`/portalcubed_client portal_rendering_levels`** allows you to set how many view recursions portal pairs have when rendering, including the initial view.  Accepted values are any integer from 0 to 6, though **higher numbers will have a significant performance impact, and may make your game unplayable**.  Setting portal rendering levels to 0 disables seeing through portals entirely.  The default value is 3.
 
-* **`/portalcubed client camera_smoothing_time`** allows you to change the speed that the camera rotates when moving through portals with conflicting orientation, in milliseconds.  Accepted values are any integer from 0 to 1000.  The default value is 250. (todo, this value is a placeholder guess)
+* **`/portalcubed_client camera_smoothing_time`** allows you to change the speed that the camera rotates when moving through portals with conflicting orientation, in milliseconds.  Accepted values are any integer from 0 to 1000.  The default value is 250. (todo, this value is a placeholder guess)
 
 ### Examples
 
 ```
-/portalcubed client portal_rendering_levels 2
+/portalcubed_client portal_rendering_levels 2
 
-/portalcubed client camera_smoothing_time 250
+/portalcubed_client camera_smoothing_time 250
 ```
 
