@@ -189,7 +189,7 @@ All other arguments of the command function identically to using `/data` on vani
 
 ### Format
 
-`/portalcubed_client config` currently has 2 subcommands tied to the different options, and a `reset` argument that sets all config values back to their initial values.  The two subcommand options are `portal_rendering_levels` and `camera_smoothing_time`.  Similar to vanilla's `/gamerule` command, if you leave out the value following a subcommand, it displays a chat message with what the value is currently set to.
+`/portalcubed_client config` currently has 2 subcommands tied to the different options, and a `reset` argument that sets all config values back to their initial values.  The two subcommand options are `portal_rendering_levels` and `camera_smoothing_time`.
 
 * **`/portalcubed_client config portal_rendering_levels`** allows you to set how many view recursions portal pairs have when rendering, including the initial view.  Accepted values are any integer from 0 to 8, though **higher numbers will have a significant performance impact, and may make your game unplayable**.  Setting portal rendering levels to 0 disables seeing through portals entirely.  The default value is 3.
 
