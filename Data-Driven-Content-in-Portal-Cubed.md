@@ -85,10 +85,9 @@ Portal types are controlled by files at `data/namespace/portalcubed/portal_type`
   * **`name`**: A [JSON text component](https://minecraft.wiki/w/Text_component_format) for the name of the portal.
   * **`default_primary_color`**: A packed integer RGB value or an array of decimal RGB values for the default color of this portal type's primary portal.
   * **`default_secondary_color`**: A packed integer RGB value or an array of decimal RGB values for the default color of this portal type's secondary portal.
-  * **`locked`**: Optional, defaults to `false`.  A boolean to control whether or not this portal type is locked by default.  Portal types can be assigned as a reward for earning advancements, much like recipes and experience points.
   * **`sounds`**: Optional.  Lists of sounds the portal type uses.  See the section below for more details.
   * **`textures`**: Lists of textures the portal type uses.  See the section below for more details.
-  * **`stencil`**: Optional.  A namespaced texture path starting after the `textures` folder.  If present, will make the portal see-through when open, in the shape of the stencil.
+  * **`stencil`**: Optional.  A namespaced texture path starting after the `textures` folder, or a set of namespaced `front` and `back` texture paths.  If present, will make the portal see-through when open, in the shape of the stencil texture(s).  When standing in a portal, a 3D mesh in the shape of the stencil is generated to add extra depth and prevent camera clipping.  For portals with weirdly-shaped stencils, it is recommended to split it into `front` and `back` stencil textures, with the back stencil being a solid shape encompassing the entire area of the front stencil.  Otherwise, defining a single texture uses it for both halves.
   * **`place_animation`**: Optional, defaults to `expand_all_center` with `linear` easing over 3 ticks.  Controls the animation that plays when the portal is placed.  See the section below for more details.
 
 **Sounds**
@@ -101,11 +100,11 @@ There are three categories for sounds - `shared`, `primary`, and `secondary`.  S
     * **`cant_open`**: Optional, plays no sound if excluded.  A sound event that plays when a portal attempts to open but fails.
     * **`close`**: Optional, plays no sound if excluded.  A sound event that plays when the portal is removed, for any reason.
     * **`travel`**: Optional, plays no sound if excluded.  A sound event that plays when something travels through the portal. 
-    * **`ambient`**: Optional, plays no sound if excluded.  A looping sound event that plays from the portal while it is placed. 
+    * **`ambient`**: Optional, plays no sound if excluded.  A looping sound event that plays from the portal while it is placed.  In addition to specifying just a sound event to loop, a `delay` field can also be present, taking an integer or integer provider for number of ticks to between loops.  
 
 **Textures**
 
-Portal textures belong to a new atlas type, `portalcubed:portals`.  Textures placed into `assets/namespace/textures/portals` are automatically added to this atlas and can be used by portals, or you can add new atlas sources manually like with vanilla atlases.  Portal textures should be a 1:2 aspect ratio; 16x32 for vanilla resolution.
+Portal textures belong to a new atlas type, `portalcubed:portals`.  Textures placed into `assets/namespace/textures/portals` are automatically added to this atlas and can be used by portals, or you can add new atlas sources manually like with vanilla atlases.  Portal textures are recommended to be a 1:2 aspect ratio (16x32 for vanilla resolution), but are not required to be.
 
 Portal types have three texture types: `open`, `closed`, and `tracer`.  `open` and `closed` are used depending on whether or not the portal is able to be traveled through.  `tracer` is used when the portal is obstructed, to help track its position through walls or other opaque objects.  There are two ways to define the textures used for these types - a single texture path, or a set of layers.
 
@@ -215,49 +214,57 @@ The possible animation types are:
       "open": "minecraft:item.flintandsteel.use",
       "cant_open": "minecraft:entity.item.break",
       "close": "minecraft:block.glass.break",
-      "travel": "minecraft:block.portal.travel"
+      "travel": "portalcubed:portal_type.dimension_portal.travel",
+      "ambient": {
+        "sound": "minecraft:block.portal.ambient",
+        "delay": {
+          "type": "uniform",
+          "min_inclusive": 100,
+          "max_inclusive": 500
+        }
+      }
     }
   },
   "textures": {
     "open": [
       {
-        "texture": "portalcubed:portals/nether_portal/nether_portal_frame",
+        "texture": "portalcubed:portal/nether_portal/nether_portal_frame",
         "tint": false
       },
       {
-        "texture": "portalcubed:portals/nether_portal/nether_portal_frame",
+        "texture": "portalcubed:portal/nether_portal/nether_portal_frame",
         "tint": false,
         "offset": 0.01
       },
       {
-        "texture": "portalcubed:portals/nether_portal/nether_portal_open",
+        "texture": "portalcubed:portal/nether_portal/nether_portal_open",
         "tint": true,
         "offset": 0.01
       }
     ],
     "closed": [
       {
-        "texture":"portalcubed:portals/nether_portal/nether_portal_frame",
+        "texture":"portalcubed:portal/nether_portal/nether_portal_frame",
         "tint": false
       },
       {
-        "texture": "portalcubed:portals/nether_portal/nether_portal_frame",
+        "texture": "portalcubed:portal/nether_portal/nether_portal_frame",
         "tint": false,
         "offset": 0.01
       }
     ],
     "tracer": [
       {
-        "texture": "portalcubed:portals/nether_portal/nether_portal_tracer",
+        "texture": "portalcubed:portal/nether_portal/nether_portal_tracer",
         "tint": true
       },
       {
-        "texture": "portalcubed:portals/nether_portal/nether_portal_tracer_overlay",
+        "texture": "portalcubed:portal/nether_portal/nether_portal_tracer_overlay",
         "tint": false
       }
     ]
   },
-  "stencil": "portalcubed:portals/nether_portal/nether_portal_stencil",
+  "stencil": "portalcubed:portal/nether_portal/nether_portal_stencil",
   "place_animation": {
     "type": "pop_in",
     "easing": "linear",
