@@ -14,10 +14,7 @@ The Portal Gun Settings component has the following fields:
 - `portals`: An object with the following fields:
   - `primary` / `secondary`: Optional objects that control the settings for each portal.  At least one must be present, with the following fields:
     - `type`: A quoted namespaced string for which [Portal Type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types) to use.
-    - `color`: An object with the following fields:
-      - `type`: Either `constant` or `jeb`.
-      - `value`: If `type` is `constant`, the value of what color to use.  Can be represented as a packed integer or array of rgb values.
-      - `color_offset`: If `type` is `jeb`, an optional integer to offset the cycling color.  
+    - `color`: A String that can be an integer color, a hex code, a named color, or `jeb_`.  `jeb_` portals can optionally have an offset to shift the color cycling by, written as `jeb_:<value>` 
     - `pair: An optional quoted string for the Pair Key of the portal.
     - `tracer`: A Boolean for whether or not the portal should have a Tracer.
     - `render`: A Boolean for whether or not the portal should be see-through.  If the selected portal type does not support being see-through, nothing will happen if this is enabled.
@@ -26,11 +23,11 @@ The Portal Gun Settings component has the following fields:
 
 ### Examples
 ```
-/give @p portalcubed:portal_gun[portalcubed:portal_gun_settings={skin:"portalcubed:default",active:primary,portals:{primary:{type:"portalcubed:round",validate:true,render:true,tracer:true,color:{type:constant,value:[1,1,1]}}},crosshair:{type:"portalcubed:round",enable_last_placed:true}}]
+/give @p portalcubed:portal_gun[portalcubed:portal_gun_settings={skin:"portalcubed:default",active:primary,portals:{primary:{type:"portalcubed:round",validate:true,render:true,tracer:true,color:"blue"}},crosshair:{type:"portalcubed:round",enable_last_placed:true}}]
 
-/give @p portalcubed:portal_gun[portalcubed:portal_gun_settings={portals:{primary:{type:"portalcubed:round",color:{type:"constant",value:2396924},render:1b,validate:1b,tracer:1b,pair:"Pair 1"},secondary:{type:"portalcubed:round",color:{type:"constant",value:16748062},render:1b,validate:1b,tracer:1b,pair:"Pair 1"}},skin:"portalcubed:nylium",crosshair:{type:"portalcubed:none",enable_last_placed:0b},active:"secondary"}]
+/give @p portalcubed:portal_gun[portalcubed:portal_gun_settings={portals:{primary:{type:"portalcubed:round",color:"2396924",render:1b,validate:1b,tracer:1b,pair:"Pair 1"},secondary:{type:"portalcubed:round",color:"#FF2929",render:1b,validate:1b,tracer:1b,pair:"Pair 1"}},skin:"portalcubed:nylium",crosshair:{type:"portalcubed:none",enable_last_placed:0b},active:"secondary"}]
 
-/give @p portalcubed:portal_gun[portalcubed:portal_gun_settings={portals:{primary:{type:"portalcubed:bad_apple",color:{type:"jeb"},render:1b,validate:1b,tracer:0b},secondary:{type:"portalcubed:bad_apple",color:{type:"jeb",color_offset:8},render:1b,validate:1b,tracer:0b}},skin:"portalcubed:default",crosshair:{type:"portalcubed:round",enable_last_placed:1b},active:"primary"}]
+/give @p portalcubed:portal_gun[portalcubed:portal_gun_settings={skin:"portalcubed:default",active:secondary,portals:{secondary:{type:"portalcubed:bad_apple",validate:true,render:true,tracer:true,color:"jeb_:8"}},crosshair:{type:"portalcubed:round",enable_last_placed:true}}]
 ```
 
 # Construction Cannon Settings
