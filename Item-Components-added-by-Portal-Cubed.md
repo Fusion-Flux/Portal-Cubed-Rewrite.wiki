@@ -15,7 +15,7 @@ The Portal Gun Settings component has the following fields:
   - `primary` / `secondary`: Optional objects that control the settings for each portal.  At least one must be present, with the following fields:
     - `type`: A quoted namespaced string for which [Portal Type](https://github.com/Fusion-Flux/Portal-Cubed-Rewrite/wiki/Data-Driven-Content-in-Portal-Cubed#portal-types) to use.
     - `color`: A String that can be an integer color, a hex code, a named color, or `jeb_`.  `jeb_` portals can optionally have an offset to shift the color cycling by, written as `jeb_:<value>` 
-    - `pair: An optional quoted string for the Pair Key of the portal.
+    - `pair`: An optional quoted string for the Pair Key of the portal.
     - `tracer`: A Boolean for whether or not the portal should have a Tracer.
     - `render`: A Boolean for whether or not the portal should be see-through.  If the selected portal type does not support being see-through, nothing will happen if this is enabled.
     - `validate`: A Boolean for whether or not the portal should validate its placement.
@@ -149,5 +149,19 @@ The Lemonade Armed component has no additional fields.
 ### Example
 ```
 /give @p portalcubed:lemonade[portalcubed:lemonade_armed={}]
+```
+
+# Configurable Test Element
+
+`portalcubed:configurable_test_element` is used to give our configurable test element blocks a tooltip indicating that they can be configured with the hammer.
+
+### Format
+
+The Configurable Test Element component has no additional fields.
+
+### Example
+
+```
+/give @p portalcubed:lemon[portalcubed:configurable_test_element={}]
 ```
 
