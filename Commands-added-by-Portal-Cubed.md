@@ -58,7 +58,7 @@ _Note: `portal_clearing` and `paint_clearing` are unimplemented as of Alpha 2.  
 **Portal Components**
 
 Portal components are optional additional data for portals.  There are currently 4 types:
-* **`color`**: This is being reworked again, so if this doesn't get updated when that happens yell at me (carter)
+* **`color`**: If present, sets the portal color.  Must be a quoted string that is either an integer color, a hex color, a named color, or `jeb_`.  `jeb_` portals can optionally have an offset to shift the color cycling by, written as `jeb_:<value>`.
 * **`no_rendering`**: If present, the portal cannot be seen through.  Has no fields.  Does nothing on portal types that don't use see-through rendering by default.
 * **`no_tracer`**: If present, the portal does not show a tracer when obscured by solid objects.  Has no fields.  
 * **`validator`**: Controls which surface validator the portal uses.  Has the following fields:
@@ -83,7 +83,7 @@ The command will succeed unless one of the following is true:
 ```
 /portalcubed portal create chamber23 primary portalcubed:round[color="#FF00FF",no_rendering={}] place_on 10 43 98 west
 
-/portalcubed portal create Chamber_12 secondary portalcubed:rectangle[color={type:"jeb",color_offset:8},validator={type:"standard",rotation:0}] place_at 120.5 173.246 394 up 90
+/portalcubed portal create Chamber_12 secondary portalcubed:rectangle[color="jeb_:8",validator={type:"standard",rotation:0}] place_at 120.5 173.246 394 up 90
 
 /portalcubed portal create CHAMBER6 secondary portalcubed:legacy_round[no_rendering={},no_tracer={}] shot_from 100 64 256 45 45 
 ```
@@ -93,7 +93,7 @@ The command will succeed unless one of the following is true:
 `/portalcubed portal modify` allows you to modify a property of an existing portal with commands.
 
 * **`/portalcubed portal modify <key> <polarity> ...`**
-  * **`... color <color_type> <color|offset>`** - Subcommand to modify the portal's color.  
+  * **`... color <string>`** - Subcommand to modify the portal's color.  
   * **`... placement <place_at|place_on|shot_from>`** - Subcommand to modify the portal's placement method.  Used for changing position and rotation with one command.  See the **Placement** section of the `create` subcommand for more details.
   * **`... position <position>`** - Subcommand to modify the portal's location.
   * **`... render <true|false>`** - Subcommand to modify if the portal has rendering.
@@ -113,7 +113,7 @@ The command will succeed unless one of the following is true:
 ```
 /portalcubed portal modify chamber6 primary type portalcubed:legacy_rectangle
 
-/portalcubed portal modify gateway secondary color constant #00FFFF
+/portalcubed portal modify gateway secondary color #00FFFF
 
 /portalcubed portal modify gateway secondary placement shot_from ~ ~ ~ 45 45
 
@@ -178,7 +178,7 @@ All other arguments of the command function identically to using `/data` on vani
 ```
 /data get portalcubed:portal Gerald primary validator
 
-/data merge portalcubed:portal Chamber10 primary {color:172697}
+/data merge portalcubed:portal Chamber10 primary {color:"172697"}
 
 /data modify portalcubed:portal Player427 primary origin set from entity @s Pos
 ```
