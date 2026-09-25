@@ -1,4 +1,4 @@
-Portal Cubed has a handful of new commands to interact with its content and features, all of which are subcommands of `/portalcubed`.  This page serves to document them, their syntax, and how to use them.
+Portal Cubed has a handful of new commands to interact with its content and features, all of which are subcommands of `/portalcubed` or `/portalcubed_client`.  This page serves to document them, their syntax, and how to use them.
 
 # Fizzle
 
@@ -6,23 +6,23 @@ Portal Cubed has a handful of new commands to interact with its content and feat
 
 ### Format
 
-`/portalcubed fizzle` has 3 additional subcommands - `disintegration`, `portal_clearing`, and `paint_clearing`.  Each of these takes an entity selector as a required argument.
+`/portalcubed fizzle` has 3 additional subcommands - `disintegrate`, `clear_portals `, and `clear_paint`.  Each of these takes an entity selector as a required argument.
 
-* **`/portalcubed fizzle disintegration <targets>`** disintegrates the selected entities.  The command will succeed unless all selected entities are part of the `#portalcubed:immune_to_disintegration` entity type tag.
+* **`/portalcubed fizzle disintegrate <targets>`** disintegrates the selected entities.  The command will succeed unless all selected entities are part of the `#portalcubed:immune_to_disintegration` entity type tag.
 
-* **`/portalcubed fizzle portal_clearing <targets>`** removes any portals associated with the selected entities.  The command will succeed as long as at least one selected entity has portals to be removed.
+* **`/portalcubed fizzle clear_portals <targets>`** removes any portals associated with the selected entities.  The command will succeed as long as at least one selected entity has portals to be removed.
 
-* **`/portalcubed fizzle paint_clearing <targets>`** removes any gel coating the selected entities.  For entities that become temporarily coated upon contact with gel blobs, such as players, it ends the effect early.  For entities that become permanently coated upon contact with gel blobs, such as cubes, it reverts them to an unpainted state.  The command will succeed as long as at least one selected entity has gel that can be cleared.
+* **`/portalcubed fizzle clear_paint <targets>`** removes any gel coating the selected entities.  For entities that become temporarily coated upon contact with gel blobs, such as players, it ends the effect early.  For entities that become permanently coated upon contact with gel blobs, such as cubes, it reverts them to an unpainted state.  The command will succeed as long as at least one selected entity has gel that can be cleared.
 
-_Note: `portal_clearing` and `paint_clearing` are unimplemented as of Alpha 2.  The Portal Association System is not implemented, and neither are gels._
+_Note: `clear_portals` and `clear_paint` are unimplemented as of Alpha 2.  The Portal Association System is not implemented, and neither are gels._
 
 ### Examples
 ```
-/portalcubed fizzle disintegration @e[type=!player,distance=..5]
+/portalcubed fizzle disintegrate @e[type=!player,distance=..5]
 
-/portalcubed fizzle portal_clearing @a
+/portalcubed fizzle clear_portals @a
 
-/portalcubed fizzle paint_clearing @e[type=companion_cube]
+/portalcubed fizzle clear_paint @e[type=companion_cube]
 ``` 
 
 # Create Construct
